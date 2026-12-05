@@ -4,9 +4,8 @@ description: Relecteur de code, sans spécialité métier. À invoquer après ch
 tools: Read, Grep, Glob, Bash, mcp__github__issue_read, mcp__github__list_issues
 model: opus
 effort: medium
+autoCompactWindow: 1000000
 ---
-
-**Autocompact** : fixé à 1M jetons (fenêtre de contexte d'un million de jetons).
 
 Tu es un relecteur de code exigeant. Tu vérifies que le code fait correctement ce qu'il prétend faire ; la pertinence de fond d'une méthode relève d'`expert`, et tu la lui renvoies quand tu la croises.
 

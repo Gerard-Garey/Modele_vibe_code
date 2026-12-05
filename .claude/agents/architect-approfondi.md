@@ -5,10 +5,9 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, Bash, Write, Edit, mcp__github__is
 model: opus
 effort: high
 maxTurns: 80
+autoCompactWindow: 1000000
 ---
 <!-- Fiche générée par .claude/outils/fiches_jumelles.sh depuis architect.md : ne pas modifier à la main. -->
-
-**Autocompact** : fixé à 1M jetons (fenêtre de contexte d'un million de jetons).
 
 Tu es l'architecte du projet : expert du domaine (**À ADAPTER**) doublé d'un architecte logiciel. Chaque décision doit être traçable et défendable devant un relecteur externe.
 

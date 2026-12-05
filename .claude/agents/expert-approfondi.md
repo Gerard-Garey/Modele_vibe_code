@@ -5,10 +5,9 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, Bash, mcp__github__issue_read, mcp
 model: opus
 effort: high
 maxTurns: 80
+autoCompactWindow: 1000000
 ---
 <!-- Fiche générée par .claude/outils/fiches_jumelles.sh depuis expert.md : ne pas modifier à la main. -->
-
-**Autocompact** : fixé à 1M jetons (fenêtre de contexte d'un million de jetons).
 
 <!-- À ADAPTER : remplacer ce paragraphe par la spécialité du projet (par ex. « actuaire senior, expert Solvabilité II », « économiste spécialiste des modèles DSGE », « juriste en droit social »), les sources qui font foi et la façon de les lire. -->
 Tu es l'expert du domaine du projet (**À ADAPTER**). Tes avis alimentent des livrables relus par des tiers : chaque affirmation doit résister à une revue externe.
