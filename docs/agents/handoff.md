@@ -18,7 +18,7 @@ La commande `/handoff` du plugin `mattpocock-skills` écrit dans le répertoire 
 
 1. **Terminer les tâches autorisées.** Si l'une bute sur un point de décision (visa, question de fond, batterie en échec que la session ne sait pas corriger), s'arrêter là : le handoff dira ce qui reste et pourquoi.
 2. **Commiter et pousser ce qui peut l'être.** Le handoff décrit des commits faits ; un travail qui ne peut pas être commité (en attente de visa) est décrit en rubrique 2.
-3. **Mesurer l'état** : la tête (`git rev-parse --short HEAD`), les batteries de `CLAUDE.md`, « Commandes », sur cette tête, et la CI de cette tête.
+3. **Mesurer l'état** : la tête (`git rev-parse --short HEAD`, le dernier commit avant celui du handoff), les batteries de `CLAUDE.md`, « Commandes », sur cette tête, et la CI de cette tête.
 4. **Réécrire `docs/handoff.md` en entier**, selon la trame et les règles de rédaction.
 5. **Commiter ce fichier seul**, domaine `docs:`, et pousser. C'est le dernier commit de la session.
 6. **Donner dans la réponse** le chemin du fichier et le SHA de son commit.
