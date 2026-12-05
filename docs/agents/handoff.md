@@ -1,6 +1,6 @@
 # Handoff
 
-Le handoff est la passation d'une session à la suivante : le fichier unique `docs/handoff.md` de la branche de travail. La règle est dans `CLAUDE.md`, « Git et GitHub » ; la décision, dans l'ADR 0004. Ce document donne les étapes et la trame.
+Le handoff est la passation d'une session à la suivante : le fichier unique `docs/handoff.md` de la branche de travail. Il est réécrit en entier à chaque passation, les précédents se lisant dans l'historique git (`git log -p -- docs/handoff.md`) ; il n'est jamais supprimé et arrive dans `main` à la fusion. La règle est dans `CLAUDE.md`, « Git et GitHub » ; la décision, dans l'ADR 0004. Ce document donne les étapes et la trame.
 
 ## Quand
 
@@ -9,7 +9,7 @@ Le handoff est la passation d'une session à la suivante : le fichier unique `do
 | Le mainteneur dit « rédige le handoff », sur la branche de travail | « Écrire », une fois terminées les tâches qu'il a autorisées |
 | La branche de travail est terminée | « Sortir du brouillon », dont le handoff d'office est l'étape 2 |
 | La PR de la branche de travail est sortie du brouillon, pas encore fusionnée | La branche reste la branche de travail pour le handoff : il se lit à sa tête et s'y réécrit après tout nouveau commit |
-| Le mainteneur dit « lis le handoff » | « Lire » |
+| Le mainteneur dit « lis le handoff » | « Lire ». Le handoff se lit sur demande, pas à chaque démarrage de session |
 | Correctif rapide | Pas de handoff : le corps de la PR du correctif en tient lieu. Si le mainteneur en demande un, lui demander où le déposer |
 | Aucune branche de travail ouverte | Lecture : le handoff de `main` fait foi. Écriture : demander au mainteneur où le déposer, sans rien écrire |
 
@@ -39,7 +39,7 @@ Tout commit postérieur au handoff le périme, avant la sortie du brouillon comm
 ## Lire
 
 1. Se placer sur la branche de travail (`CLAUDE.md`, « Session cloud »), ou sur la branche de la PR sortie du brouillon et pas encore fusionnée ; sans l'une ni l'autre, sur `main`.
-2. Lire `docs/handoff.md`.
+2. Lire `docs/handoff.md`. S'il n'existe pas, aucun handoff n'a encore été écrit : le dire au mainteneur.
 3. Lister les commits qui l'ont suivi et les signaler au mainteneur, le handoff ne les décrivant pas :
 
    ```bash
@@ -47,7 +47,7 @@ Tout commit postérieur au handoff le périme, avant la sortie du brouillon comm
    [ -n "$h" ] && git log --oneline "$h..HEAD"
    ```
 
-   Si `h` est vide, aucun commit de la branche ne porte de handoff : le dire au mainteneur.
+   Si `h` est vide, aucun commit de la branche ne porte de handoff : le dire au mainteneur. Dans un clone superficiel (`git rev-parse --is-shallow-repository` répond `true`), la liste serait tronquée : compléter d'abord l'historique (`git fetch --unshallow`).
 
 4. Vérifier avant de s'y fier toute affirmation marquée « supposé », et remesurer tout chiffre ou état repris dans un compte rendu (`CLAUDE.md`, « Rigueur »).
 
