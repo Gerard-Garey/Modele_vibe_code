@@ -76,3 +76,5 @@ Les raisons sont celles retenues pendant l'entretien ; « sans raison consignée
   - **contrôle de forme seulement** : le script établit que le dernier commit ne touche que `docs/handoff.md` ; il ne dit ni si ce handoff est de fin de branche, ni si son contenu est exact.
 
 Issues : aucune (branche `claude/handoff-fichier`, ouverte sur instruction du mainteneur).
+
+**Annotation du 2026-12-05** (revue finale de la branche `claude/handoff-fichier` ; rédigée par `architect`, à confirmer par le mainteneur) : précision de lecture des points 5, 9 et 10, sans décision nouvelle. Une branche de travail dont la PR est sortie du brouillon sans être fusionnée reste, pour le handoff, la branche de travail : le handoff se lit à sa tête (point 10) et s'y réécrit après tout nouveau commit (point 5, « si la PR est déjà sortie »). Le point 9 ne vise que le cas où aucune PR de branche de travail n'est ouverte, en brouillon ou non. La puce « Session cloud » de `CLAUDE.md` et l'entrée « Branche de travail » de `CONTEXT.md`, qui identifient la branche de travail par sa PR brouillon, ne sont pas modifiées : la précision est portée par `docs/agents/handoff.md` (« Quand », « Lire »).
