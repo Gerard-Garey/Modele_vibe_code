@@ -14,13 +14,15 @@ Travail en cours.
 | `docs/agents/routage.md` | Politique de routage du modèle et de l'effort : `architect` et `expert` (ADR 0001), agents de réalisation et de vérification (§ 10, ADR 0002) |
 | `.claude/hooks/journal_agents.sh`, `.claude/outils/bilan_journal.sh` | Journal local des sous-agents terminés (hook `SubagentStop`) et son bilan |
 | `.claude/workflows/circuit-technique.js` | Circuit `coder` → batteries → `audit` léger, une reprise au plus, sans commit ni push |
+| `.claude/outils/controle_handoff.sh` | Contrôle du handoff à jour avant la sortie du brouillon : le dernier commit de la branche ne modifie que `docs/handoff.md` |
 | `.claude/settings.json`, `.claude/hooks/` | Permissions, hooks (installation des plugins `mattpocock-skills` et `document-skills`, journal des sous-agents) |
 | `CONTEXT.md` | Glossaire du domaine et de l'organisation |
 | `docs/exigences.md` | Gabarit du cahier des charges |
 | `docs/feuille-de-route.md` | Gabarit de la feuille de route tenue par `architect` |
 | `docs/adr/` | Décisions consignées (gabarit `0000-gabarit.md`) |
 | `docs/latex/charte_graphique.tex` | Charte graphique des documents LaTeX (pdfLaTeX) : préambule à reprendre tel quel hors passages « À ADAPTER », corps d'exemple montrant chaque élément une fois (ADR 0003) |
-| `docs/agents/` | Suivi des issues (GitHub, `gh` ou MCP), libellés de tri, documentation du domaine |
+| `docs/agents/` | Suivi des issues (GitHub, `gh` ou MCP), libellés de tri, documentation du domaine, handoff (étapes et trame) |
+| `docs/handoff.md` | Handoff de la dernière branche de travail du modèle (ADR 0004) ; à supprimer dans un projet créé depuis le modèle |
 | `.github/` | Modèles d'issue et de PR, CI minimale, Dependabot |
 
 ## Démarrer un projet à partir du modèle
@@ -34,8 +36,9 @@ Travail en cours.
    - `.github/workflows/ci.yml` : jobs de tests, à ajouter aux contrôles requis du ruleset.
 3. Adapter les critères de routage du modèle et de l'effort (ci-dessous, « Routage du modèle et de l'effort »).
 4. Retirer les agents inutiles (par ex. `app-review` sans interface) et leurs mentions dans `CLAUDE.md`.
-5. Créer les libellés d'issues (« Use this template » ne les copie pas) : `bash .github/creer_labels.sh OWNER/REPO` — libellés de tri de `docs/agents/triage-labels.md`, plus `bug`, `enhancement` et `documentation`.
-6. Premier travail : demander à `architect` le plan de la première branche de travail.
+5. Supprimer `docs/handoff.md` (`git rm docs/handoff.md`) : c'est le handoff du modèle, pas celui du projet, dont le premier handoff le recrée.
+6. Créer les libellés d'issues (« Use this template » ne les copie pas) : `bash .github/creer_labels.sh OWNER/REPO` — libellés de tri de `docs/agents/triage-labels.md`, plus `bug`, `enhancement` et `documentation`.
+7. Premier travail : demander à `architect` le plan de la première branche de travail.
 
 ## Façon de travailler
 
@@ -43,6 +46,7 @@ Travail en cours.
 - **Ceux qui écrivent ne vérifient pas, ceux qui vérifient n'écrivent pas** ; un agent n'entre dans le circuit que si la modification touche son domaine.
 - **Toute affirmation sur le code s'adosse à une mesure** exécutée ; tout changement de résultat a son tableau avant / après et son visa.
 - **Audit léger en cours, revue finale complète avant la sortie du brouillon** ; documentation écrite une seule fois, en fin de branche.
+- **Handoff en fichier** : la passation entre sessions est `docs/handoff.md`, rédigé sur demande du mainteneur et d'office en fin de branche de travail ; la PR ne sort du brouillon qu'avec le handoff en dernier commit.
 - **Les issues ne sont créées qu'avec l'accord du mainteneur** ; les workflows ne commitent, ne poussent et ne créent rien.
 
 Détail : `CLAUDE.md`.
