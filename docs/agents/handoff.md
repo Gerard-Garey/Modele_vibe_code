@@ -30,7 +30,7 @@ En fin de branche de travail, dans cet ordre :
 1. revue finale complète et ses corrections (règle 10) ;
 2. handoff de fin de branche (« Écrire ») ;
 3. `bash .claude/outils/controle_handoff.sh` au statut 0 : le dernier commit de la branche ne modifie que `docs/handoff.md`. Cocher la case « Handoff à jour » de la PR et y citer la sortie du script ;
-4. CI verte sur le commit du handoff ;
+4. CI verte sur le commit du handoff, tête de la PR : le script contrôle le dépôt local, donc vérifier que le SHA qu'il affiche est bien celui qui est poussé et que la CI a jugé ;
 5. sortie du brouillon par la session, qui rend la main au mainteneur pour la fusion.
 
 Tout commit postérieur au handoff (correction, fusion de `main` après un correctif rapide) le périme : reprendre aux étapes 2 à 4 avant la sortie du brouillon, ou avant de rendre la main si la PR en est déjà sortie.
