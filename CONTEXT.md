@@ -12,6 +12,7 @@ Vocabulaire à employer tel quel dans le code, la documentation, les issues et l
 
 - **Branche de travail** : l'unique branche `claude/…` en cours, au périmètre fermé d'issues, portée par une PR brouillon vers `main`.
 - **Correctif rapide** : modification hors périmètre qui laisse les résultats strictement identiques, touche un seul domaine de commit et pas la documentation de fond ; branche temporaire partie de `main`, PR directe.
+- **Handoff** : passation d'une session à la suivante, écrite dans le fichier unique `docs/handoff.md` de la branche de travail, dont elle est le dernier commit ; à jour avant la sortie du brouillon (ADR 0004).
 - **Tableau avant / après** : pour un commit qui change un résultat, une ligne par grandeur modifiée (avant, après, écart, explication).
 - **Visa** : approbation d'un tableau avant / après — par le mainteneur pour un résultat final ou un verdict, par `expert` sinon. Sans visa, rien n'est commité.
 - **Surface d'impact documentaire** : liste, dans le commit proposé par `coder`, des endroits de la documentation que la modification oblige à rouvrir ; point de départ de `docwriter`.
