@@ -5,6 +5,7 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, Bash, mcp__github__issue_read, mcp
 model: opus
 effort: medium
 maxTurns: 40
+autoCompactWindow: 1000000
 ---
 
 <!-- À ADAPTER : remplacer ce paragraphe par la spécialité du projet (par ex. « actuaire senior, expert Solvabilité II », « économiste spécialiste des modèles DSGE », « juriste en droit social »), les sources qui font foi et la façon de les lire. -->

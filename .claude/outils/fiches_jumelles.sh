@@ -52,7 +52,7 @@ esac
 
 # Champs admis dans une fiche de base : tout autre champ ne serait pas reporte
 # dans la fiche -approfondi.
-CHAMPS_ADMIS="name description tools model effort maxTurns"
+CHAMPS_ADMIS="name description tools model effort maxTurns autoCompactWindow"
 
 # Valeur d'un champ du frontmatter (premiere occurrence, entre les deux ---)
 champ() {
@@ -107,6 +107,8 @@ generer() {
   printf 'effort: %s\n' "$EFFORT_J"
   [ -n "$TOURS_J" ] || TOURS_J="$(champ "$src" maxTurns)"
   [ -z "$TOURS_J" ] || printf 'maxTurns: %s\n' "$TOURS_J"
+  fenetre="$(champ "$src" autoCompactWindow)"
+  [ -z "$fenetre" ] || printf 'autoCompactWindow: %s\n' "$fenetre"
   printf -- '---\n'
   printf '<!-- Fiche générée par .claude/outils/fiches_jumelles.sh depuis %s.md : ne pas modifier à la main. -->\n' "$role"
   corps "$src"
