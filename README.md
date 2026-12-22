@@ -33,7 +33,7 @@ Travail en cours.
    - `.claude/agents/expert.md` : spécialité et sources qui font foi (dupliquer la fiche si le projet a besoin de deux experts, par ex. méthode et réglementation) ;
    - `.claude/workflows/circuit-technique.js` : `BATTERIES` et `ZONES_PROTEGEES` ;
    - `docs/exigences.md`, `CONTEXT.md` ;
-   - `docs/feuille-de-route.md`, section « Versions » : les versions du projet, ou « sans objet » s'il ne procède pas par versions ; `docs/agents/revue-de-version.md` : seuil de défauts ;
+   - `docs/feuille-de-route.md`, section « Versions » : les versions du projet, ou « sans objet » s'il ne procède pas par versions ; `docs/agents/revue-de-version.md` : seuil de défauts et seuil d'alerte ;
    - `.github/workflows/ci.yml` : jobs de tests, à ajouter aux contrôles requis du ruleset.
 3. Adapter les critères de routage du modèle et de l'effort (ci-dessous, « Routage du modèle et de l'effort »).
 4. Retirer les agents inutiles (par ex. `app-review` sans interface) et leurs mentions dans `CLAUDE.md`.

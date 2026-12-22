@@ -46,7 +46,7 @@ Le paramètre `model` d'un appel `Agent` l'emporte sur le `model` de la fiche. L
 | tous | Changement d'un résultat final ou d'un verdict | tableau avant / après | jugement | tableau avant / après, lignes expliquées | Fable **seulement sur décision du mainteneur** | visa du mainteneur |
 | expert | Revue de version : inventaire des décisions (étape 2) | — | jugement | liste de ce qui a été lu ; une ligne par décision (auteur, date, où elle est consignée, domaine) | relance ciblée si une source manque | chaque source lue |
 | expert, architect | Revue de version : relecture de fond (étape 4) | — | fiche `-approfondi` avec `effort: "xhigh"` ; Fable **proposé à chaque revue**, une réponse pour toute la relecture de fond (étape 3) | couverture, verdict par décision attribuée, constats de version avec leur preuve | relance ciblée ; un désaccord entre relecteurs va en séance (§ 4.1, cas 2) | chaque décision attribuée porte un verdict |
-| architect | Revue de version : plan de correction | seuil de défauts dépassé | jugement | issues, branches de correction, nouvelle revue de version en dernier | décision du mainteneur | plan approuvé |
+| architect | Revue de version : plan de correction | seuil de défauts dépassé, ou plan décidé après l'alerte | jugement | issues, branches de correction, nouvelle revue de version en dernier | décision du mainteneur | plan approuvé |
 
 Mission absente de la matrice (par exemple révision globale, relecture d'une PR, revue de fond avant livraison) : jugement par défaut ; la session principale propose de l'ajouter à la matrice au point d'étape suivant. Les étapes de la revue de version sont celles de `docs/agents/revue-de-version.md`.
 
@@ -159,7 +159,7 @@ Emplacements réellement lus :
 | frontmatter de `architect.md` et `expert.md` | effort et `maxTurns` de routine ; le script reprend leur modèle, leurs outils et leur corps dans les fiches `-approfondi` |
 | `.claude/outils/fiches_jumelles.sh`, variables `ROLES`, `EFFORT_APPROFONDI`, `TOURS_APPROFONDI`, fonction `parametres` | rôles dédoublés (experts supplémentaires), effort et plafond de jugement ; paramètres propres à un rôle (`coder-approfondi`, § 10) |
 | frontmatter de `coder.md`, `audit.md`, `docwriter.md`, `app-review.md` | modèle et effort des agents de réalisation et de vérification (§ 10) |
-| `docs/agents/revue-de-version.md`, « Réglages » et « Seuil » | modèle et effort de chaque étape de la revue de version, seuil de défauts |
+| `docs/agents/revue-de-version.md`, « Réglages » et « Seuil » | modèle et effort de chaque étape de la revue de version, seuil de défauts et seuil d'alerte |
 | `CLAUDE.md`, « Sous-agents » | renvoi à ce fichier ; règles qui priment (§ 5.5, rang 1) ; liste du § 4.1, plafonds du § 5.2 et règles du § 10, recopiés : à tenir identiques |
 
 Ces critères s'articulent avec `CLAUDE.md` sans le remplacer : les décisions qu'il réserve au mainteneur restent les siennes quel que soit le modèle. Vérification : `bash .claude/outils/fiches_jumelles.sh --verifier` (CI), puis, de préférence dans une session neuve, une consultation de chaque fiche suivie de `bash .claude/outils/bilan_journal.sh` pour lire le modèle servi.
