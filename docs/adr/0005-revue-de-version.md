@@ -70,13 +70,18 @@ Arrêtée par le mainteneur le 22 décembre 2026, en entretien (vingt questions,
 - a. les inventaires sont menés séparément, puis réunis sans tri par la session, qui attribue chaque décision à un relecteur ;
 - b. chaque correction retenue devient une issue ; la décision prise en séance vaut accord pour la créer ;
 - c. la branche se nomme `claude/revue-version-<N>`, suffixée `-2`, `-3`… pour une nouvelle revue de la même version, dont le SHA de départ ne change pas ;
-- d. une étape de CI refuse une PR sortie du brouillon qui contient encore `docs/revue-de-version.md` (`CLAUDE.md`, principe 7 des workflows : tout contrôle mécanique est un script) ;
+- d. une étape de CI n'admet `docs/revue-de-version.md` que sur une PR en brouillon (`CLAUDE.md`, principe 7 des workflows : tout contrôle mécanique est un script) ;
 - e. au seuil, la session propose le plan de correction et le mainteneur décide ;
 - f. la nouvelle revue qui suit un plan de correction est complète ;
 - g. décompte du seuil (point 18) : un défaut relevé par plusieurs relecteurs compte une fois ; un défaut infirmé en séance ne compte pas ; un défaut reconnu compte, corrigé ou non ;
 - h. une décision structurante confirmée, mais que l'inventaire donnait consignée « nulle part », est consignée à la clôture (ADR ou M-n) ;
 - i. pour la version relue, la revue de version tient lieu de la revue de fond d'`expert` et de la relecture intégrale d'`app-review` avant livraison (`CLAUDE.md`, « Revues périodiques ») ; celle de `docwriter` reste due, puisqu'il ne relit pas ici (point 10) ;
-- j. le point d'étape s'écrit dans la feuille de route en premier commit de la branche qui s'ouvre, ou par un correctif rapide `docs:`.
+- j. le point d'étape s'écrit dans la feuille de route au début de la branche qui s'ouvre, ou par un correctif rapide `docs:` ;
+- k. à l'étape 6, seules les corrections de code et de tests précèdent l'audit de version ; la documentation de fond et les ADR attendent l'étape 9 (passage unique de `docwriter`, règle 9). C'est une lecture du point 12 : `audit` voit l'état final du code et des tests, et la décision notée dans le fichier fait foi à la place du texte non encore corrigé. Le texte lui-même, écrit après l'audit, est relu par la revue finale complète (point 14) ;
+- l. un constat réuni (défaut relevé par plusieurs relecteurs, ou avis contraires) garde la nature et l'importance les plus fortes données par les relecteurs ;
+- m. un plan de correction refusé n'est reproposé que si la seconde séance ajoute des défauts ;
+- n. une nouvelle revue de la même version reçoit le fichier de la revue précédente, relu dans l'historique git, pour ne pas relever de nouveau un défaut infirmé ni une décision déjà tranchée ;
+- o. l'inventaire lit aussi les règles du projet (`CLAUDE.md`, `CONTEXT.md`, `.claude`, `docs/agents`, `.github`), où s'écrivent les décisions d'architecture et d'organisation.
 
 ## Options écartées
 
@@ -113,19 +118,20 @@ Les raisons sont celles affichées ou données pendant l'entretien ; « sans rai
 - **ADR 0001, décision 4** (au-delà de trois consultations Fable par branche, accord du mainteneur) : complété. L'accord est donné une fois pour la relecture de fond, et ces consultations n'entament pas le plafond de la branche.
 - **ADR 0002, décision 3** (`audit` en `high` pour la revue finale complète) : complété. L'audit de version est une profondeur nouvelle, en `xhigh` ; la revue finale complète garde l'effort `high`, seule son étendue change sur une branche de revue de version (point 14).
 - **ADR 0002, décision 2** (`coder-approfondi` hors circuits 1 et 2, et en `high`, avec l'accord du mainteneur « au cas par cas ») : **dérogation**, limitée à l'inventaire. Le point 5 y substitue un accord permanent ; la ligne de trace dans la PR reste due.
-- **ADR 0004** : inchangé. Le retrait du fichier temporaire précède le commit du handoff, qui reste le dernier de la branche.
+- **ADR 0004**, point 7 (sortie du brouillon une fois la CI verte, puis main rendue) : complété. La session attend en plus le passage de CI que relance la sortie du brouillon. Le reste est inchangé. Le retrait du fichier temporaire précède le commit du handoff, qui reste le dernier de la branche.
 
 ## Conséquences
 
 - Fichiers :
   - `docs/agents/revue-de-version.md` (nouveau) : étapes, réglages, seuil, trames ;
-  - `CLAUDE.md` : paragraphe « Revue de version », « Revues périodiques », règle 10, paragraphe sur le modèle et l'effort des agents de réalisation et de vérification, puce de la feuille de route ;
-  - `docs/agents/routage.md` : § 1, § 2, § 3, § 4.1, § 5.2, § 9, § 10 ;
+  - `CLAUDE.md` : paragraphe « Revue de version », « Revues périodiques », règle 10, paragraphe sur le routage (exception au désaccord entre agents), paragraphe sur le modèle et l'effort des agents de réalisation et de vérification, puce de la feuille de route ;
+  - `docs/agents/handoff.md`, « Sortir du brouillon », étape 5 : l'événement `ready_for_review` ajouté à la CI la relance à la sortie du brouillon ; la session attend ce second passage vert avant de rendre la main. Vaut pour toute branche de travail, pas seulement pour une revue de version ;
+  - `docs/agents/routage.md` : § 1, § 2, § 3, § 4.1, § 5.2, § 5.3, § 9, § 10 ;
   - fiches `expert`, `architect`, `audit`, `coder`, `app-review`, et fiches `-approfondi` régénérées ;
   - `README.md`, `.github/pull_request_template.md`, `.github/workflows/ci.yml` ;
   - `docs/feuille-de-route.md` : section « Versions » ;
   - `CONTEXT.md` : termes de la revue de version ;
-  - ADR 0001 et 0002 : annotation datée.
+  - ADR 0001, 0002 et 0004 : annotation datée.
 - Effet sur les résultats : aucun par l'ADR lui-même. Une revue de version peut en changer : tableau avant / après et visa restent dus, la décision prise en séance choisissant la correction sans viser le tableau.
 - Une branche de revue de version fait exception au périmètre fermé d'avance (`CLAUDE.md`, « Git et GitHub ») : son périmètre se constitue en séance.
 - Ce que l'ADR ne règle pas :
