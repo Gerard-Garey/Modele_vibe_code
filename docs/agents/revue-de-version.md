@@ -11,7 +11,7 @@ Pour la version relue, elle tient lieu de la revue de fond d'`expert` et de la r
 | La section « Versions » de `docs/feuille-de-route.md` est vide ou porte « sans objet » | Le projet ne procède pas par versions : ce document ne s'applique pas |
 | La dernière branche d'une version est fusionnée | Le point d'étape d'`architect` note la version « achevée, revue à faire » et inscrit sa revue comme branche suivante ; la session la propose au mainteneur. La version suivante ne se cadre qu'après la clôture de celle-ci |
 | Le mainteneur commande la revue de version | Étapes 1 à 9, dans l'ordre |
-| Plus de dix défauts relevés | « Seuil », puis « Plan de correction » |
+| Plus de dix défauts relevés, ou plus de dix corrections retenues | « Seuil », puis, si le mainteneur le décide, « Plan de correction » |
 | Les branches d'un plan de correction sont fusionnées | Nouvelle revue de version, complète, depuis l'étape 1 |
 
 Le point d'étape s'écrit dans la feuille de route là où il s'écrit toujours : au début de la branche qui s'ouvre, ou par un correctif rapide `docs:`.
@@ -87,7 +87,7 @@ Chaque relecteur rend ce que décrit « Ce que rend un relecteur ». Si le volum
 
 ### 5. Première séance
 
-Présenter au mainteneur les constats de version de l'étape 4, selon « Présenter un constat de version ». Noter chaque décision dans le fichier dès qu'elle est prise, puis compter les défauts (« Seuil »).
+Présenter au mainteneur les constats de version de l'étape 4, selon « Présenter un constat de version ». Noter chaque décision dans le fichier dès qu'elle est prise, puis compter les défauts et les corrections retenues (« Seuil »).
 
 **Fait quand** chaque constat de l'étape 4 porte la décision du mainteneur, datée.
 
@@ -173,11 +173,13 @@ Un terme technique s'explique à son premier emploi ; une décision se redit en 
 
 Le décompte porte sur les constats de version de nature **défaut** (bloquants et majeurs), cumulés sur les deux séances, qu'ils soient corrigés ou non ; les défauts infirmés, les décisions à reconfirmer et les défauts mineurs n'y entrent pas. **Au-delà de dix** (**À ADAPTER**), la session propose au mainteneur un plan de correction, une fois la séance en cours terminée. Le mainteneur décide : s'il le refuse, la revue reprend à l'étape suivante, et la session ne le repropose que si la seconde séance ajoute des défauts.
 
+**Alerte** : une décision renversée ne compte pas dans ce seuil, mais elle charge la branche comme un défaut à corriger. Quand les **corrections retenues** — défauts à corriger et décisions renversées, cumulés sur les deux séances — dépassent dix (**À ADAPTER**) sans que le seuil soit atteint, la session le signale au mainteneur à la fin de la séance et lui demande s'il veut un plan de correction. Rien n'est automatique ; s'il refuse, elle n'y revient que si la seconde séance ajoute des corrections.
+
 ## Plan de correction
 
 1. `architect-approfondi` établit le plan à partir des constats et des décisions du mainteneur : une issue par correction retenue (comme à l'étape 6, la décision prise en séance vaut accord pour la créer), des branches de correction de trois à cinq issues, leur ordre, l'agent et le circuit de chaque tâche, et, en dernier, une nouvelle revue de version.
 2. Le mainteneur approuve le plan ; `architect` l'inscrit alors dans la feuille de route, la version passant à « en correction ».
-3. La branche de revue se termine là : les corrections déjà commitées y restent, les autres partent dans le plan, et leurs lignes `Closes` sont retirées de la PR. Si le seuil est dépassé dès la première séance, les étapes 6 à 8 n'ont pas lieu, `audit` relisant dans la nouvelle revue. Puis étape 9, points 2 à 6, l'état de la version restant « en correction » : au point 2, `docwriter` ne documente que les corrections déjà commitées, les corrections de documentation ou d'ADR encore à faire partent dans le plan avec les autres, et au point 3 `architect` reporte les décisions (M-n) sans toucher aux ADR dont la correction part dans le plan ; sans tête auditée, la revue finale complète suit la règle 10 ordinaire, sur tout le diff de la branche. La version reste ouverte.
+3. La branche de revue se termine là : les corrections déjà commitées y restent, les autres partent dans le plan, et leurs lignes `Closes` sont retirées de la PR. Si le plan est décidé dès la première séance, les étapes 6 à 8 n'ont pas lieu, `audit` relisant dans la nouvelle revue. Puis étape 9, points 2 à 6, l'état de la version restant « en correction » : au point 2, `docwriter` ne documente que les corrections déjà commitées, les corrections de documentation ou d'ADR encore à faire partent dans le plan avec les autres, et au point 3 `architect` reporte les décisions (M-n) sans toucher aux ADR dont la correction part dans le plan ; sans tête auditée, la revue finale complète suit la règle 10 ordinaire, sur tout le diff de la branche. La version reste ouverte.
 4. Les branches de correction fusionnées, la nouvelle revue de version reprend à l'étape 1, en entier : son inventaire comprend les décisions prises pendant la correction.
 
 ## Trame de `docs/revue-de-version.md`
@@ -223,5 +225,5 @@ Une fiche par constat, où la séance trouve tout ce qu'elle présente :
 
 ## 5. Audit de version
 
-Tête auditée : `<SHA>` ; batteries : <résultat> ; défauts comptés pour le seuil : <n>.
+Tête auditée : `<SHA>` ; batteries : <résultat> ; défauts comptés pour le seuil : <n> ; corrections retenues, pour l'alerte : <n>.
 ```
