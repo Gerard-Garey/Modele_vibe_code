@@ -19,7 +19,7 @@ Aucune mesure n'appuie la décision : elle vient de la pratique du mainteneur da
 
 ## Décision
 
-Arrêtée par le mainteneur le 22 décembre 2026, en entretien (vingt questions, skill `grilling`, puis confirmation d'un résumé), puis par deux questions complémentaires posées le même jour, après la rédaction d'une première version de cet ADR (portée du point 7 ; point 23).
+Arrêtée par le mainteneur le 22 décembre 2026, en entretien (vingt questions, skill `grilling`, puis confirmation d'un résumé), puis par deux questions complémentaires posées le même jour, après la rédaction d'une première version de cet ADR (portée du point 7 ; point 23), et par quatre questions de dernière minute, le même jour, après la sortie du brouillon de la PR #13 (points 24 à 26 ; correction de la définition de l'audit de version, dans la fiche `audit` et `CONTEXT.md`).
 
 **Cadre**
 
@@ -65,7 +65,13 @@ Arrêtée par le mainteneur le 22 décembre 2026, en entretien (vingt questions,
 
 23. **Avis contraires de deux relecteurs** sur une même décision : portés en séance, dans un seul constat de version qui expose les deux avis. Le mainteneur tranche, ou répond « à instruire » ; aucune consultation Fable ne part sans lui. Dérogation à l'ADR 0001, limitée à la revue de version.
 
-**Mise en œuvre choisie par la session, non soumise au mainteneur** (modifiable sans rouvrir les points 1 à 23) :
+**Précisions de dernière minute**
+
+24. **Documentation de fond corrigée en fin de branche** : une correction de documentation de fond décidée en première séance attend le passage unique de `docwriter` (règle 9, inchangée). Entre-temps, l'audit de version lit la décision notée dans le fichier. Cela précise le point 12 : `audit` voit l'état final du code, et la décision tient lieu du texte non encore corrigé. Ce texte, écrit après l'audit, est relu par la revue finale complète (point 14).
+25. **Plan de correction refusé** : il n'est reproposé que si la seconde séance ajoute des défauts.
+26. **Alerte sur les corrections retenues** : quand les défauts à corriger et les décisions renversées, ensemble, dépassent dix, la session le signale au mainteneur à la fin de la séance et lui demande s'il veut un plan de correction. Rien n'est automatique, et les décisions renversées ne comptent toujours pas dans le seuil du point 18. Valeur de départ, que chaque projet adapte.
+
+**Mise en œuvre choisie par la session, non soumise au mainteneur** (modifiable sans rouvrir les points 1 à 26) :
 
 - a. les inventaires sont menés séparément, puis réunis sans tri par la session, qui attribue chaque décision à un relecteur ;
 - b. chaque correction retenue devient une issue ; la décision prise en séance vaut accord pour la créer ;
@@ -77,11 +83,11 @@ Arrêtée par le mainteneur le 22 décembre 2026, en entretien (vingt questions,
 - h. une décision structurante confirmée, mais que l'inventaire donnait consignée « nulle part », est consignée à la clôture (ADR ou M-n) ;
 - i. pour la version relue, la revue de version tient lieu de la revue de fond d'`expert` et de la relecture intégrale d'`app-review` avant livraison (`CLAUDE.md`, « Revues périodiques ») ; celle de `docwriter` reste due, puisqu'il ne relit pas ici (point 10) ;
 - j. le point d'étape s'écrit dans la feuille de route au début de la branche qui s'ouvre, ou par un correctif rapide `docs:` ;
-- k. à l'étape 6, toutes les corrections précèdent l'audit de version (code, tests, `docs/exigences.md`, règles du projet : `CLAUDE.md`, `CONTEXT.md`, `.claude`, `docs/agents`, `.github`), sauf celles de la documentation de fond et des ADR, qui attendent l'étape 9 (passage unique de `docwriter`, règle 9). C'est une lecture du point 12 : `audit` voit l'état final de tout le reste, et la décision notée dans le fichier fait foi à la place de la documentation de fond et des ADR non encore corrigés. Leur texte, écrit après l'audit, est relu par la revue finale complète (point 14) ;
+- k. à l'étape 6, toutes les autres corrections (code, tests, `docs/exigences.md`, règles du projet : `CLAUDE.md`, `CONTEXT.md`, `.claude`, `docs/agents`, `.github`) précèdent l'audit de version ; celles des ADR attendent l'étape 9, comme la documentation de fond (point 24), et `audit` lit de même la décision notée ;
 - l. un constat réuni (défaut relevé par plusieurs relecteurs, ou avis contraires) garde la nature et l'importance les plus fortes données par les relecteurs ;
-- m. un plan de correction refusé n'est reproposé que si la seconde séance ajoute des défauts ;
-- n. une nouvelle revue de la même version reçoit le fichier de la revue précédente, relu dans l'historique git, pour ne pas relever de nouveau un défaut infirmé ni une décision déjà tranchée ;
-- o. l'inventaire lit aussi les règles du projet (`CLAUDE.md`, `CONTEXT.md`, `.claude`, `docs/agents`, `.github`), où s'écrivent les décisions d'architecture et d'organisation. Pour la première version d'un projet créé depuis le modèle, il en prend le diff depuis le premier commit du projet : une règle héritée du modèle, comme un ADR hérité, n'y entre que si elle a été modifiée, pour que la revue reste mesurée.
+- m. une nouvelle revue de la même version reçoit le fichier de la revue précédente, relu dans l'historique git, pour ne pas relever de nouveau un défaut infirmé ni une décision déjà tranchée ;
+- n. l'inventaire lit aussi les règles du projet (`CLAUDE.md`, `CONTEXT.md`, `.claude`, `docs/agents`, `.github`), où s'écrivent les décisions d'architecture et d'organisation. Pour la première version d'un projet créé depuis le modèle, il en prend le diff depuis le premier commit du projet : une règle héritée du modèle, comme un ADR hérité, n'y entre que si elle a été modifiée, pour que la revue reste mesurée ;
+- o. alerte (point 26) : refusée à la première séance, elle ne revient après la seconde que si celle-ci ajoute des corrections retenues ; un plan décidé dès la première séance, après le seuil ou après l'alerte, suspend les étapes 6 à 8 (extension du point 19 à l'alerte, que le mainteneur n'a pas tranchée ; ligne ajoutée par la session).
 
 ## Options écartées
 
@@ -106,6 +112,9 @@ Les raisons sont celles affichées ou données pendant l'entretien ; « sans rai
 - **Importance** (point 16) : critère fixe — défaut bloquant, résultat final, verdict, ADR, invariant — (recommandée), ou jugement de la session : écartés sans raison consignée.
 - **Défauts mineurs** (point 17) : un constat chacun, ou correction d'office sans question : sans raison consignée.
 - **Seuil** (point 18) : seuil sur les corrections retenues, au-delà d'une branche de travail (recommandée), jugement du mainteneur seul, ou cinq défauts : écartés sans raison consignée. Dix constats de toutes natures : une décision à reconfirmer est un produit normal de la revue.
+- **`docwriter` avant l'audit de version**, avec un second passage en fin de branche si besoin (point 24) : ce serait une exception nouvelle à la règle 9.
+- **Plan refusé** (point 25) : ne plus le reproposer, ou le reproposer toujours : sans raison consignée.
+- **Décisions renversées** (point 26) : aucune règle, à revoir après la première revue réelle (recommandée), ou les faire compter dans le seuil : écartées sans raison consignée.
 - **Audit malgré le seuil**, pour nourrir le plan (point 19) : le code va beaucoup changer.
 - **Fichier jamais commité** (point 20) : une session cloud perd tout fichier non commité. **Fichier conservé dans `main`** comme procès-verbal : sans raison consignée.
 - **Clôture** (point 21) : feuille de route et tag `vN` posé par le mainteneur (recommandée), ou tag posé par la session : écartés sans raison consignée.
@@ -138,7 +147,7 @@ Les raisons sont celles affichées ou données pendant l'entretien ; « sans rai
   - **procédure jamais exécutée** sur un projet : le seuil, le découpage des séances et les réglages sont des valeurs de départ, à revoir après la première revue réelle ;
   - **coût d'une relecture `xhigh` de toute une version** : rien ne le borne en tokens. Les 80 tours des fiches `-approfondi` bornent les tours seulement, et `audit` n'a pas de `maxTurns` ; les seuls freins sont la commande explicite du mainteneur (point 3) et l'arrêt au seuil (point 19) ;
   - **effort effectif non observable** au journal (`docs/agents/routage.md`, § 7) : seul le modèle servi l'est. Fable en `xhigh` n'a pas été essayé ;
-  - **décisions renversées non comptées** : beaucoup de décisions à reconfirmer renversées, avec peu de défauts, chargent la branche de revue sans atteindre le seuil. Le mainteneur garde la main, constat par constat ;
+  - **décisions renversées en grand nombre** : l'alerte du point 26 les signale, sans rien imposer. Si le mainteneur ne veut pas de plan, la branche de revue peut rester lourde. La valeur de dix n'a pas été éprouvée ;
   - **indépendance limitée des relecteurs** : `architect` et `expert` réexaminent des décisions que les mêmes fiches ont pu prendre ou rédiger, sur les mêmes modèles. Le contexte est neuf, les angles morts sont peut-être communs (hypothèse, non mesurée) ;
   - **projets déjà créés depuis le modèle** : la règle ne les atteint pas ; leur alignement se fait à la main, hors de ce dépôt.
 

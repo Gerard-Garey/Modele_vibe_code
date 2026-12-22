@@ -36,5 +36,5 @@ Vocabulaire à employer tel quel dans le code, la documentation, les issues et l
 - **Défaut mineur** (revue de version) : défaut qui ne change ni un résultat, ni une décision, ni l'usage de la version ; ce n'est pas un constat de version.
 - **Séance** : moment d'une revue de version où le mainteneur tranche les constats de version ; la première porte sur le fond et l'architecture, la seconde sur le code et l'interface.
 - **Théorie arrêtée** : ce que le code doit réaliser après la première séance, c'est-à-dire la documentation de fond, les exigences et les ADR de fond, modifiés par les décisions de cette séance ; référence de l'audit de version.
-- **Audit de version** : lecture par `audit` de tout le code et de tous les tests d'une version, contre la théorie arrêtée. Distinct de l'audit léger et de la revue finale complète, qui portent sur un diff.
-- **Plan de correction** : suite de branches qui corrige une version aux défauts trop nombreux pour sa branche de revue, et que termine une nouvelle revue de version.
+- **Audit de version** : lecture par `audit` de tout le code et de tous les tests d'une version, contre la théorie arrêtée, et du diff des corrections de la première séance qui touchent les règles du projet ou les exigences. Distinct de l'audit léger et de la revue finale complète, qui ne portent que sur un diff.
+- **Plan de correction** : suite de branches qui corrige une version dont les défauts ou les corrections sont trop nombreux pour sa branche de revue, et que termine une nouvelle revue de version.
