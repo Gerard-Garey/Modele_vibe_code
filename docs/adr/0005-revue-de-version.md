@@ -77,11 +77,11 @@ Arrêtée par le mainteneur le 22 décembre 2026, en entretien (vingt questions,
 - h. une décision structurante confirmée, mais que l'inventaire donnait consignée « nulle part », est consignée à la clôture (ADR ou M-n) ;
 - i. pour la version relue, la revue de version tient lieu de la revue de fond d'`expert` et de la relecture intégrale d'`app-review` avant livraison (`CLAUDE.md`, « Revues périodiques ») ; celle de `docwriter` reste due, puisqu'il ne relit pas ici (point 10) ;
 - j. le point d'étape s'écrit dans la feuille de route au début de la branche qui s'ouvre, ou par un correctif rapide `docs:` ;
-- k. à l'étape 6, seules les corrections de code et de tests précèdent l'audit de version ; la documentation de fond et les ADR attendent l'étape 9 (passage unique de `docwriter`, règle 9). C'est une lecture du point 12 : `audit` voit l'état final du code et des tests, et la décision notée dans le fichier fait foi à la place du texte non encore corrigé. Le texte lui-même, écrit après l'audit, est relu par la revue finale complète (point 14) ;
+- k. à l'étape 6, toutes les corrections précèdent l'audit de version (code, tests, `docs/exigences.md`, règles du projet : `CLAUDE.md`, `CONTEXT.md`, `.claude`, `docs/agents`, `.github`), sauf celles de la documentation de fond et des ADR, qui attendent l'étape 9 (passage unique de `docwriter`, règle 9). C'est une lecture du point 12 : `audit` voit l'état final de tout le reste, et la décision notée dans le fichier fait foi à la place de la documentation de fond et des ADR non encore corrigés. Leur texte, écrit après l'audit, est relu par la revue finale complète (point 14) ;
 - l. un constat réuni (défaut relevé par plusieurs relecteurs, ou avis contraires) garde la nature et l'importance les plus fortes données par les relecteurs ;
 - m. un plan de correction refusé n'est reproposé que si la seconde séance ajoute des défauts ;
 - n. une nouvelle revue de la même version reçoit le fichier de la revue précédente, relu dans l'historique git, pour ne pas relever de nouveau un défaut infirmé ni une décision déjà tranchée ;
-- o. l'inventaire lit aussi les règles du projet (`CLAUDE.md`, `CONTEXT.md`, `.claude`, `docs/agents`, `.github`), où s'écrivent les décisions d'architecture et d'organisation.
+- o. l'inventaire lit aussi les règles du projet (`CLAUDE.md`, `CONTEXT.md`, `.claude`, `docs/agents`, `.github`), où s'écrivent les décisions d'architecture et d'organisation. Pour la première version d'un projet créé depuis le modèle, il en prend le diff depuis le premier commit du projet : une règle héritée du modèle, comme un ADR hérité, n'y entre que si elle a été modifiée, pour que la revue reste mesurée.
 
 ## Options écartées
 
