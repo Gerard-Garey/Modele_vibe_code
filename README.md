@@ -18,10 +18,10 @@ Travail en cours.
 | `.claude/settings.json`, `.claude/hooks/` | Permissions, hooks (installation des plugins `mattpocock-skills` et `document-skills`, journal des sous-agents) |
 | `CONTEXT.md` | Glossaire du domaine et de l'organisation |
 | `docs/exigences.md` | Gabarit du cahier des charges |
-| `docs/feuille-de-route.md` | Gabarit de la feuille de route tenue par `architect` |
+| `docs/feuille-de-route.md` | Gabarit de la feuille de route tenue par `architect` : branches, décisions du mainteneur, versions du projet |
 | `docs/adr/` | Décisions consignées (gabarit `0000-gabarit.md`) |
 | `docs/latex/charte_graphique.tex` | Charte graphique des documents LaTeX (pdfLaTeX) : préambule à reprendre tel quel hors passages « À ADAPTER », corps d'exemple montrant chaque élément une fois (ADR 0003) |
-| `docs/agents/` | Suivi des issues (GitHub, `gh` ou MCP), libellés de tri, documentation du domaine, handoff (étapes et trame) |
+| `docs/agents/` | Suivi des issues (GitHub, `gh` ou MCP), libellés de tri, documentation du domaine, handoff (étapes et trame), revue de version (étapes, rapports des relecteurs, trames ; ADR 0005) |
 | `docs/handoff.md` | Handoff de la dernière branche de travail du modèle (ADR 0004) ; à supprimer dans un projet créé depuis le modèle |
 | `.github/` | Modèles d'issue et de PR, CI minimale, Dependabot |
 
@@ -33,6 +33,7 @@ Travail en cours.
    - `.claude/agents/expert.md` : spécialité et sources qui font foi (dupliquer la fiche si le projet a besoin de deux experts, par ex. méthode et réglementation) ;
    - `.claude/workflows/circuit-technique.js` : `BATTERIES` et `ZONES_PROTEGEES` ;
    - `docs/exigences.md`, `CONTEXT.md` ;
+   - `docs/feuille-de-route.md`, section « Versions » : les versions du projet, ou « sans objet » s'il ne procède pas par versions ; `docs/agents/revue-de-version.md` : seuil de défauts et seuil d'alerte ;
    - `.github/workflows/ci.yml` : jobs de tests, à ajouter aux contrôles requis du ruleset.
 3. Adapter les critères de routage du modèle et de l'effort (ci-dessous, « Routage du modèle et de l'effort »).
 4. Retirer les agents inutiles (par ex. `app-review` sans interface) et leurs mentions dans `CLAUDE.md`.
@@ -46,6 +47,7 @@ Travail en cours.
 - **Ceux qui écrivent ne vérifient pas, ceux qui vérifient n'écrivent pas** ; un agent n'entre dans le circuit que si la modification touche son domaine.
 - **Toute affirmation sur le code s'adosse à une mesure** exécutée ; tout changement de résultat a son tableau avant / après et son visa.
 - **Audit léger en cours, revue finale complète avant la sortie du brouillon** ; documentation écrite une seule fois, en fin de branche.
+- **Revue de version** : dans un projet mené par versions, chaque version achevée est relue en entier sur une branche réservée, avant le cadrage de la suivante : inventaire des décisions structurantes, quel qu'en soit l'auteur, relecture du fond, puis audit du code ; chaque constat de version est soumis au mainteneur par sa propre question.
 - **Handoff en fichier** : la passation entre sessions est `docs/handoff.md`, rédigé sur demande du mainteneur et d'office en fin de branche de travail ; la PR ne sort du brouillon qu'avec le handoff en dernier commit.
 - **Les issues ne sont créées qu'avec l'accord du mainteneur** ; les workflows ne commitent, ne poussent et ne créent rien.
 
@@ -56,6 +58,8 @@ Détail : `CLAUDE.md`.
 `architect` et `expert` tournent sur Opus par défaut : effort `medium` pour la routine et `high` pour le jugement, Fable réservé à une liste fermée de cas ou à l'accord du mainteneur, avec des plafonds d'escalade (`docs/agents/routage.md`, ADR 0001).
 
 Les agents de réalisation et de vérification ont leur modèle et leur effort fixés par leur fiche (`docs/agents/routage.md`, § 10, ADR 0002) : `coder` sur Sonnet en effort `high`, et `coder-approfondi` sur Opus en effort `medium`, d'office pour les évolutions et corrections de fond, ailleurs sur accord du mainteneur ; `audit` et `docwriter` sur Opus en effort `medium`, la revue finale complète d'`audit` en effort `high` ; `app-review` sur Sonnet en effort `high`.
+
+La revue de version a ses réglages propres (`docs/agents/revue-de-version.md`, ADR 0005) : relecture de fond par `expert-approfondi` et `architect-approfondi` en effort `xhigh`, sur Opus, Fable étant proposé au mainteneur à chaque revue ; audit de tout le code par `audit` en effort `xhigh`, sur Opus, jamais Fable.
 
 **Cette politique est un point de départ.** Chaque projet créé à partir du modèle peut, et doit, définir ses propres critères d'escalade du modèle et de l'effort selon son domaine, son architecture, ses risques et ses contraintes, puis les réévaluer à mesure qu'il évolue (après les premières consultations réelles, puis à chaque point d'étape d'`architect`).
 
