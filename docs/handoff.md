@@ -1,41 +1,45 @@
-# Handoff — claude/handoff-fichier (5 décembre 2026, fin de branche)
+# Handoff — claude/revue-de-version (22 décembre 2026, fin de branche)
 
-> *Rédigé par la session principale (IA).* État mesuré : tête `c019203`, égale à `origin/claude/handoff-fichier` ; batteries non lancées, le modèle n'en définit pas (`CLAUDE.md`, « Commandes », à adapter) ; CI « Contrôles du dépôt » `success` sur `c019203`.
+> *Rédigé par la session principale (IA).* État mesuré : tête `51ab2b7`, égale à `origin/claude/revue-de-version` ; batteries non lancées, le modèle n'en définit pas (`CLAUDE.md`, « Commandes », à adapter) ; CI « Contrôles du dépôt » `success` sur `51ab2b7`.
 
 ## 1. Suite prévue
 
-La branche est terminée : il reste la fusion de la PR #10 par le mainteneur. Première action d'une session qui reprend : traiter avec lui les points de la rubrique 3.
+La branche est terminée : il reste la fusion de la PR #13 par le mainteneur. Première action d'une session qui reprend : traiter avec lui les points de la rubrique 3.
 
 ## 2. En cours, et pourquoi
 
 Rien n'est engagé sans être terminé. Ce qui n'est écrit nulle part ailleurs :
 
-- **Trois constats mineurs laissés sans correction**, par décision de la session (mesuré : rapports d'`audit` de la revue finale) : les étapes qui passent par GitHub ne citent aucune commande ; le script répond « Handoff a jour » pour une révision qui n'est pas la tête ; l'étape 3 de « Sortir du brouillon » ne voit pas des commits locaux non poussés. Ils sont repris dans les issues proposées de la rubrique 3.
-- **Plugin `mattpocock-skills`** (mesuré) : son installation par le hook `SessionStart` a échoué au démarrage de cette session ; relancée à la main (`claude plugin install mattpocock-skills@claude-plugins-official`), elle a réussi, et les skills ont été disponibles en cours de session.
-- **Accès GitHub en session cloud** (mesuré) : `gh api` (REST) fonctionne ; `gh pr`, `gh issue` et GraphQL sont refusés ; les outils `mcp__github__*` étaient absents de cette session. `docs/agents/issue-tracker.md` dit le contraire.
-- **Préférence du mainteneur pour les entretiens** (mesuré, 5 décembre 2026) : les questions du skill `grilling` se posent avec l'outil de questions de Claude Code, par tours de quatre au plus, et non en texte.
+- **La revue de version n'a jamais été exécutée** (mesuré : ce dépôt n'a ni code ni version). De tout le mécanisme, seul l'appel d'`audit` en effort `xhigh` a été sondé (ADR 0005, « Contexte ») ; Fable en `xhigh` n'a pas été essayé. Sa première exécution dans un projet réel vaudra calibration du seuil, du rythme des séances et du coût.
+- **Étape de CI « Fichier de revue de version retiré »** (mesuré en local, pas sur GitHub) : extraite du YAML et lancée comme par GitHub Actions, elle rend 0, 1, 0 et 128 (message de `8bf15dd`). Sur GitHub elle ne s'exécute qu'à la sortie du brouillon : son premier passage réel est celui de la PR #13, à lire dans ses contrôles.
+- **Deux contrôles de même nom sur un même commit** (supposé, non vérifié) : entre la sortie du brouillon et la création du second passage de CI, le contrôle vert du passage en brouillon reste affiché ; `audit` n'a pas pu établir lequel GitHub retient. D'où l'attente demandée à l'étape 5 de `docs/agents/handoff.md`.
+- **`/code-review` tourne sur le modèle de la session** (mesuré au journal : `general-purpose`, `claude-fable-5-2`), alors que tous les agents de la branche ont été servis par Opus.
+- **Accès GitHub en session cloud** (mesuré de nouveau) : `gh api` (REST) fonctionne ; les outils `mcp__github__*` sont absents, leur serveur ne s'étant pas connecté. L'issue B du handoff précédent reste d'actualité.
+- **Préférence du mainteneur pour les entretiens** (mesuré, 5 puis 22 décembre 2026) : les questions du skill `grilling` se posent avec l'outil de questions, par tours de quatre au plus, et non en texte.
 
 ## 3. En attente du mainteneur
 
-1. **Fusion de la PR #10**, par commit de fusion.
-2. **Annotation de l'ADR 0004 à confirmer** : une branche de travail dont la PR est sortie du brouillon sans être fusionnée reste la branche du handoff. Rédigée par `architect`, sans décision du mainteneur.
-3. **Une branche ouverte sur instruction, sans issue, est-elle une « branche de travail »** au sens de `CONTEXT.md` ? Celle-ci a été traitée comme telle. La définition du glossaire parle d'un périmètre fermé d'issues.
-4. **Travail non commitable en session cloud** (en attente de visa) : il disparaît avec le conteneur. `docs/agents/handoff.md` demande seulement de dire comment le refaire ; où le conserver reste à décider.
-5. **Skill `claude-handoff` du plugin** : il écrit lui aussi en répertoire temporaire, et l'ADR 0004 (point 13) ne nomme que `/handoff`. La règle doit-elle le viser ?
-6. **Issues proposées, non créées** (libellés `enhancement` et `needs-triage` pour A, `bug` et `needs-triage` pour B) :
-   - **A — « claude: tests et contrôles complémentaires de controle_handoff.sh »**. Aucun test du script n'est versionné, alors que son défaut le plus grave est un faux statut 0. À y joindre : comparer `HEAD` à `origin/<branche>`, changer le libellé quand la révision contrôlée n'est pas la tête, et décider si le script doit lire la nature « fin de branche » et la tête citée dans l'en-tête du handoff.
-   - **B — « docs: issue-tracker.md, voies d'accès GitHub en session cloud »**. Le document dit `gh` absent en session cloud (voir la rubrique 2) et ne couvre pas les opérations sur les PR : état de la CI, corps de la PR, sortie du brouillon. À rapprocher de l'issue #4.
-7. **Projets déjà créés depuis le modèle** : la règle ne les atteint pas ; leur alignement se fait à la main, hors de ce dépôt (ADR 0004, « Ce que l'ADR ne règle pas »).
+1. **Fusion de la PR #13**, par commit de fusion.
+2. **Lectures de la session à confirmer** : l'ADR 0005 liste à part quinze choix de mise en œuvre (a à o) qui ne lui ont pas été soumis. Deux interprètent une de ses décisions :
+   - *choix k* : les corrections de documentation de fond et d'ADR décidées en première séance attendent la fin de branche (règle 9) ; l'audit de version lit à leur place la décision notée dans le fichier. Lecture du point 12, « corriger, puis auditer » ;
+   - *choix m* : un plan de correction refusé n'est reproposé que si la seconde séance ajoute des défauts.
+3. **Limite sans règle** : beaucoup de décisions renversées, avec peu de défauts, chargent la branche de revue sans atteindre le seuil (ADR 0005, « Ce que l'ADR ne règle pas »). À revoir après la première revue réelle.
+4. **Projets déjà créés depuis le modèle** : la règle ne les atteint pas ; leur alignement se fait à la main (ADR 0005, même section).
+5. **Issue proposée, non créée** (libellés `documentation` et `needs-triage`) : **C — « claude: audit de version, mentionner le diff des règles du projet dans la fiche audit et le glossaire »**. `.claude/agents/audit.md` (« pas un diff ») et l'entrée « Audit de version » de `CONTEXT.md` ne disent pas que l'audit de version relit aussi le diff des corrections de l'étape 6 qui touchent les règles du projet ou `docs/exigences.md` (`docs/agents/revue-de-version.md`, étape 7). Effet faible : le brief désigne la procédure à l'agent. Dernier constat mineur d'`audit`, laissé sans correction par décision de la session.
+6. **Points du handoff précédent** (`git show 52b9ad7:docs/handoff.md`, rubrique 3, points 2 à 7), que cette branche n'a pas traités : mesuré pour le point 6, les issues A et B ne figurant pas parmi les issues ouvertes ; supposé pour les autres.
 
 ## 4. Renvois
 
-- PR #10 : objet, circuit d'agents et lignes d'escalade ; bilan du journal des agents en commentaire 7436434765.
-- Décision : `docs/adr/0004-handoff-en-fichier.md`. Règle : `CLAUDE.md`, « Git et GitHub », puce « Handoff dans `docs/handoff.md` ». Étapes et trame : `docs/agents/handoff.md`. Contrôle : `.claude/outils/controle_handoff.sh`.
-- Commits de la branche : `git log --oneline main..HEAD`. Le script et ses mesures : message de `689d7e0`.
+- PR #13 : objet, lignes d'escalade, contrôles ; bilan du journal des agents en commentaire.
+- Décision : `docs/adr/0005-revue-de-version.md` ; annotations du 2026-12-22 des ADR 0001, 0002 et 0004.
+- Règle : `CLAUDE.md`, « Sous-agents », paragraphe « Revue de version ». Étapes, rapports des relecteurs et trames : `docs/agents/revue-de-version.md`. Réglages : `docs/agents/routage.md` (§ 2, § 3, § 4.1, § 5.2, § 5.3, § 10).
+- Glossaire : `CONTEXT.md`, de « Version » à « Plan de correction ». Déclaration des versions : `docs/feuille-de-route.md`, § 6.
+- Commits de la branche : `git log --oneline main..HEAD`.
 
 ## 5. Skills, agents et workflows suggérés
 
 - `mattpocock-skills:grilling`, pour trancher la rubrique 3 en entretien.
-- `architect`, pour les points 2 et 3 (ADR, glossaire).
-- Workflow `circuit-technique` (`coder`, puis `audit`), pour l'issue A une fois créée.
-- `mattpocock-skills:writing-for-agents`, avant toute retouche de `CLAUDE.md`.
+- `architect`, pour annoter l'ADR 0005 si le mainteneur change la lecture des choix k ou m.
+- Workflow `circuit-technique`, pour l'issue C une fois créée.
+- Dans un projet créé depuis le modèle : remplir la section « Versions » de la feuille de route, puis suivre `docs/agents/revue-de-version.md` à la première version achevée.
+- `mattpocock-skills:writing-for-agents`, avant toute retouche de `CLAUDE.md` ou de la procédure.
