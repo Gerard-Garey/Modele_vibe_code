@@ -14,7 +14,7 @@ Pour la version relue, elle tient lieu de la revue de fond d'`expert` et de la r
 | Plus de dix défauts relevés | « Seuil », puis « Plan de correction » |
 | Les branches d'un plan de correction sont fusionnées | Nouvelle revue de version, complète, depuis l'étape 1 |
 
-Le point d'étape s'écrit dans la feuille de route là où il s'écrit toujours : en premier commit de la branche qui s'ouvre, ou par un correctif rapide `docs:`.
+Le point d'étape s'écrit dans la feuille de route là où il s'écrit toujours : au début de la branche qui s'ouvre, ou par un correctif rapide `docs:`.
 
 ## Réglages
 
@@ -35,11 +35,18 @@ Les autres consultations de la branche (spécification et validation d'une corre
 
 Sur commande explicite du mainteneur. La branche `claude/revue-version-<N>` part de `main` (suffixe `-2`, `-3`… pour une nouvelle revue de la même version) et sa PR est ouverte en brouillon au premier commit : c'est la branche de travail (`CLAUDE.md`, « Git et GitHub »), à ceci près que son périmètre n'est pas fixé d'avance : ce sont les corrections que le mainteneur retient en séance.
 
-Délimiter la version à partir de la section « Versions » de la feuille de route : SHA de départ (le même pour une nouvelle revue), tête de `main`, puis `git log --oneline <départ>..origin/main`, les PR fusionnées, les ADR ajoutés ou annotés (`git diff --stat <départ>..origin/main -- docs/adr`), les décisions M-n de l'intervalle et les issues fermées. Pour la première version, l'intervalle est tout l'historique de `main`, et un ADR hérité du modèle n'y entre que s'il a été modifié. Dans un clone superficiel, compléter d'abord l'historique (`git fetch --unshallow`).
+Délimiter la version à partir de la section « Versions » de la feuille de route : SHA de départ (le même pour une nouvelle revue), tête de `main`, puis `git log --oneline <départ>..origin/main`, les PR fusionnées, les ADR ajoutés ou annotés (`git diff --stat <départ>..origin/main -- docs/adr`), les décisions M-n de l'intervalle et les issues fermées. Pour la première version, l'intervalle est tout l'historique de `main`, et un ADR hérité du modèle n'y entre que s'il a été modifié. Dans un clone superficiel, compléter d'abord l'historique (`git fetch --unshallow`). Si `main` est fusionnée dans la branche en cours de revue (correctif rapide), remesurer la tête et compléter la rubrique 1 : ce qu'elle apporte entre dans la revue.
 
-Exporter dans un répertoire temporaire, hors du dépôt, les corps des PR fusionnées et les issues fermées de la version : tous les agents n'ont pas accès à GitHub, et leur brief en donne le chemin.
+Exporter dans un répertoire temporaire, hors du dépôt, les corps des PR fusionnées et les issues fermées de la version : tous les agents n'ont pas accès à GitHub, et leur brief en donne le chemin. Pour une nouvelle revue de la même version, y joindre le fichier de la revue précédente, que les relecteurs lisent avant de relever un défaut déjà infirmé ou une décision déjà tranchée :
 
-Créer `docs/revue-de-version.md` selon sa trame, rubrique 1 remplie, le commiter (`docs:`) et ouvrir la PR ; `architect` note alors la version « en revue (PR #n) » dans la feuille de route.
+```bash
+c="$(git log --full-history --diff-filter=D -1 --format=%H -- docs/revue-de-version.md)"
+[ -n "$c" ] && git show "$c^:docs/revue-de-version.md"
+```
+
+`--full-history` est nécessaire : le fichier étant ajouté puis retiré sur une même branche, git écarte sinon cette branche de l'historique du chemin. Si `c` est vide, le dire au mainteneur.
+
+Créer `docs/revue-de-version.md` selon sa trame, rubrique 1 remplie, le commiter (`docs:`) et ouvrir la PR ; `architect` écrit alors le point d'étape s'il ne l'est pas encore, et note la version « en revue (PR #n) » dans la feuille de route.
 
 **Fait quand** la PR brouillon est ouverte, que la rubrique 1 du fichier donne le SHA de départ, la tête et les PR de la version, et que la feuille de route porte l'état « en revue ».
 
@@ -47,7 +54,7 @@ Créer `docs/revue-de-version.md` selon sa trame, rubrique 1 remplie, le commite
 
 Les inventaires sont menés séparément, lancés dans le même message ; aucun agent n'écrit dans le dépôt.
 
-- **Chaque `expert-approfondi`** recense les décisions prises hors du code : ADR, feuille de route (décisions M-n), corps des PR fusionnées (visas, tableaux avant / après, lignes d'escalade), issues fermées, handoffs successifs (`git log -p <départ>..origin/main -- docs/handoff.md`), documentation de fond, `docs/exigences.md`. S'il y a plusieurs experts, chacun lit les sources de son domaine ; la session répartit entre eux les sources communes, chacune confiée à un seul, qui y recense toutes les décisions quel qu'en soit le domaine.
+- **Chaque `expert-approfondi`** recense les décisions prises hors du code : ADR, feuille de route (décisions M-n), corps des PR fusionnées (visas, tableaux avant / après, lignes d'escalade), issues fermées, handoffs successifs (`git log -p <départ>..origin/main -- docs/handoff.md`), documentation de fond, `docs/exigences.md`, et les règles du projet, où s'écrivent les décisions d'architecture et d'organisation (`git diff <départ>..origin/main -- CLAUDE.md CONTEXT.md .claude docs/agents .github` ; ces fichiers en entier pour la première version). S'il y a plusieurs experts, chacun lit les sources de son domaine ; la session répartit entre eux les sources communes, chacune confiée à un seul, qui y recense toutes les décisions quel qu'en soit le domaine.
 - **`coder-approfondi`** recense les décisions inscrites dans le code et les tests : paramètres et valeurs par défaut, seuils et tolérances, choix d'algorithme ou de bibliothèque, formats de données et d'état, découpage en modules, cas écartés ou approchés, défauts connus codés en échec attendu, messages de commit qui justifient un choix. Mission de lecture seule.
 
 Une décision est **structurante** quand elle engage une méthode, un résultat, un contrat entre modules, l'architecture ou l'organisation du travail, et qu'y revenir plus tard coûterait. L'inventaire recense, il ne juge pas : toute décision structurante y entre, évidente ou discutable, prise par un agent ou par le mainteneur.
@@ -74,7 +81,7 @@ Une consultation par relecteur, toutes lancées dans le même message, en effort
 - **chaque expert** lit en entier la théorie de la version dans son domaine (documentation de fond, `docs/exigences.md`, sources qui font foi, ADR de fond) et examine chaque décision qui lui est attribuée ;
 - **`architect-approfondi`** examine les décisions d'architecture et d'organisation, les ADR correspondants et les invariants de `CLAUDE.md`, « Architecture ». Il rend un rapport et n'écrit aucun fichier à cette étape.
 
-Chaque relecteur rend ce que décrit « Ce que rend un relecteur ». Si le volume dépasse ce qu'une consultation lit en entier, la session découpe par thème (une consultation par thème, mêmes réglages) ; elle n'échantillonne pas. Un rapport incomplet appelle une relance ciblée (`docs/agents/routage.md`, § 5.1). La session reporte les constats dans la rubrique 3 du fichier, numérotés CV-1, CV-2…, les verdicts dans la rubrique 2, les défauts mineurs dans la rubrique 4. Un même défaut relevé par plusieurs relecteurs, ou deux avis contraires sur une même décision, font **un seul** constat de version, qui expose tous les avis : le mainteneur tranche en séance, sans consultation supplémentaire d'office.
+Chaque relecteur rend ce que décrit « Ce que rend un relecteur ». Si le volume dépasse ce qu'une consultation lit en entier, la session découpe par thème (une consultation par thème, mêmes réglages) ; elle n'échantillonne pas. Un rapport incomplet appelle une relance ciblée (`docs/agents/routage.md`, § 5.1). La session reporte les constats dans la rubrique 3 du fichier, numérotés CV-1, CV-2…, les verdicts dans la rubrique 2, les défauts mineurs dans la rubrique 4. Un même défaut relevé par plusieurs relecteurs, ou deux avis contraires sur une même décision, font **un seul** constat de version, qui expose tous les avis et garde la nature et l'importance les plus fortes (défaut plutôt que décision à reconfirmer, haute plutôt que normale) : le mainteneur tranche en séance, sans consultation supplémentaire d'office.
 
 **Fait quand** chaque décision attribuée à un expert ou à `architect` porte un verdict, et que chaque rapport liste ce qui a été lu.
 
@@ -88,7 +95,9 @@ Présenter au mainteneur les constats de version de l'étape 4, selon « Présen
 
 Chaque correction retenue devient une issue (la décision prise en séance vaut accord pour la créer), ajoutée au périmètre de la PR par sa ligne `Closes #N`, puis suit le circuit qui lui correspond (`CLAUDE.md`, « Circuits types ») : audit léger sur son diff, tableau avant / après et visa si un résultat change. La décision prise en séance choisit la correction ; elle ne vise pas le tableau avant / après, qui n'existe qu'une fois la correction faite.
 
-**Fait quand** chaque correction retenue à la première séance est commitée, batteries vertes.
+Cette étape porte sur le code et les tests. La documentation de fond et les ADR attendent l'étape 9 (passage unique de `docwriter`, règle 9 ; `architect`) : d'ici là, la décision notée dans le fichier fait foi, et c'est elle que lit l'audit de version.
+
+**Fait quand** chaque correction de code ou de tests retenue à la première séance est commitée, batteries vertes, et que chaque correction remise à l'étape 9 a son issue.
 
 ### 7. Auditer la version
 
@@ -109,7 +118,7 @@ Comme l'étape 5, pour les constats de l'étape 7. Le décompte du seuil cumule 
 1. Corrections retenues à la seconde séance : comme à l'étape 6.
 2. `docwriter`, en un passage, puis validation de son diff par `expert` (règle 9).
 3. `architect` reporte les décisions des deux séances dans la feuille de route (M-n), consigne par un ADR ou une décision M-n toute décision structurante confirmée que l'inventaire donnait consignée « nulle part », annote ou remplace les ADR des décisions renversées, et note la version « revue faite (PR #n), close à la fusion ». Ce qui est remis à plus tard devient une issue, créée avec l'accord du mainteneur.
-4. Revue finale complète (règle 10) de **ce qui suit la tête auditée** : `git diff <tête auditée>..HEAD`, par `audit` en effort `high` et `/code-review`, et par `app-review` si l'interface a été corrigée depuis. Si aucun commit n'a touché le code, les tests ni la documentation de fond depuis la tête auditée, l'audit de version en tient lieu.
+4. Revue finale complète (règle 10) de **ce qui suit la tête auditée** : `git diff <tête auditée>..HEAD`, par `audit` en effort `high` et `/code-review`, et par `app-review` si l'interface a été corrigée depuis. Si les commits qui suivent la tête auditée ne touchent que `docs/revue-de-version.md` et `docs/feuille-de-route.md`, l'audit de version en tient lieu.
 5. Retirer le fichier : `git rm docs/revue-de-version.md`, commit `docs:`. La CI refuse une PR sortie du brouillon qui le contient encore.
 6. « Sortir du brouillon » de `docs/agents/handoff.md`, dont le handoff de fin de branche. La sortie du brouillon relance la CI : la session ne rend la main qu'une fois ce second passage vert.
 
@@ -153,7 +162,7 @@ Un terme technique s'explique à son premier emploi ; une décision se redit en 
 | Décision du mainteneur | Suite |
 |---|---|
 | Corriger | Issue, puis circuit (étape 6 ou 9). Si le visa du tableau avant / après est refusé, le constat lui est présenté de nouveau |
-| Défaut reconnu, correction remise à plus tard | Issue, et test en échec attendu qui y renvoie (`CLAUDE.md`, « Commandes ») |
+| Défaut reconnu, correction remise à plus tard | Issue ; si le défaut est dans le code, test en échec attendu qui y renvoie (`CLAUDE.md`, « Commandes ») |
 | Décision maintenue | Décision M-n datée dans la feuille de route (étape 9) |
 | Décision renversée | Correction comme ci-dessus ; ADR annoté ou remplacé (étape 9) |
 | Défaut infirmé : le relecteur s'est trompé | Noté dans le fichier ; ne compte pas pour le seuil |
@@ -162,11 +171,11 @@ Un terme technique s'explique à son premier emploi ; une décision se redit en 
 
 ## Seuil
 
-Le décompte porte sur les constats de version de nature **défaut** (bloquants et majeurs), cumulés sur les deux séances, qu'ils soient corrigés ou non ; les défauts infirmés, les décisions à reconfirmer et les défauts mineurs n'y entrent pas. **Au-delà de dix** (**À ADAPTER**), la session propose au mainteneur un plan de correction, une fois la séance en cours terminée. Le mainteneur décide : s'il le refuse, la revue reprend à l'étape suivante.
+Le décompte porte sur les constats de version de nature **défaut** (bloquants et majeurs), cumulés sur les deux séances, qu'ils soient corrigés ou non ; les défauts infirmés, les décisions à reconfirmer et les défauts mineurs n'y entrent pas. **Au-delà de dix** (**À ADAPTER**), la session propose au mainteneur un plan de correction, une fois la séance en cours terminée. Le mainteneur décide : s'il le refuse, la revue reprend à l'étape suivante, et la session ne le repropose que si la seconde séance ajoute des défauts.
 
 ## Plan de correction
 
-1. `architect-approfondi` établit le plan à partir des constats et des décisions du mainteneur : une issue par correction retenue (créée avec son accord), des branches de correction de trois à cinq issues, leur ordre, l'agent et le circuit de chaque tâche, et, en dernier, une nouvelle revue de version.
+1. `architect-approfondi` établit le plan à partir des constats et des décisions du mainteneur : une issue par correction retenue (comme à l'étape 6, la décision prise en séance vaut accord pour la créer), des branches de correction de trois à cinq issues, leur ordre, l'agent et le circuit de chaque tâche, et, en dernier, une nouvelle revue de version.
 2. Le mainteneur approuve le plan ; `architect` l'inscrit alors dans la feuille de route, la version passant à « en correction ».
 3. La branche de revue se termine là : les corrections déjà commitées y restent, les autres partent dans le plan, et leurs lignes `Closes` sont retirées de la PR. Si le seuil est dépassé dès la première séance, les étapes 6 à 8 n'ont pas lieu, `audit` relisant dans la nouvelle revue. Puis étape 9, points 2 à 6, l'état de la version restant « en correction » ; sans tête auditée, la revue finale complète suit la règle 10 ordinaire, sur tout le diff de la branche. La version reste ouverte.
 4. Les branches de correction fusionnées, la nouvelle revue de version reprend à l'étape 1, en entier : son inventaire comprend les décisions prises pendant la correction.
@@ -179,6 +188,8 @@ Fichier temporaire, tenu par la session principale, qui porte la revue d'une ses
 # Revue de version <N> — <branche> (ouverte le <date>)
 
 > *Tenu par la session principale (IA).* Fichier temporaire, retiré avant le handoff de fin de branche (`docs/agents/revue-de-version.md`, étape 9).
+>
+> **Étape en cours** : <numéro et nom>. Une session qui reprend refait l'export de l'étape 1, qui est hors du dépôt.
 
 ## 1. Périmètre
 
@@ -192,9 +203,18 @@ Version <N> : de `<SHA de départ>` à `<tête de main>` ; PR fusionnées : #…
 
 ## 3. Constats de version
 
-| N° | Séance | Relevé par | Nature et gravité | Importance | Objet | Constat et preuve | Décision du mainteneur (date) | Suite |
-|---|---|---|---|---|---|---|---|---|
-| CV-1 | | | | | | | | issue, commit, ADR, M-n |
+| N° | Séance | Relevé par | Nature et gravité | Importance | Objet | Décision du mainteneur (date) | Suite |
+|---|---|---|---|---|---|---|---|
+| CV-1 | | | | | | | issue, commit, ADR, M-n |
+
+Une fiche par constat, où la séance trouve tout ce qu'elle présente :
+
+### CV-1 — <titre en une ligne>
+
+- **Constat et preuve** :
+- **Ce que cela change** :
+- **Solutions** :
+- **Avis du ou des relecteurs** :
 
 ## 4. Défauts mineurs
 
