@@ -1,6 +1,7 @@
 name: CI
 
-# Contrôles requis par le ruleset de main (README, « Sécurité du dépôt »).
+# « Contrôles du dépôt » : requis par le ruleset de main (README, « Sécurité
+# du dépôt ») ; « Compilation LaTeX » : non requis.
 # À ADAPTER : ajouter les jobs de tests du projet, et leur nom aux contrôles
 # requis du ruleset.
 
@@ -110,6 +111,8 @@ jobs:
             sortie="$RUNNER_TEMP/latex/$n"
             fichier="$(basename -- "$doc")"
             nom="${fichier%.*}"
+            # Chemin échappé pour les annotations GitHub
+            annote="${doc//%/%25}"; annote="${annote//:/%3A}"; annote="${annote//,/%2C}"
             mkdir -p "$sortie"
             # Trois passes depuis le dossier du document ; sorties hors de
             # l'arbre versionné, sous-dossiers reproduits pour \include.
@@ -123,7 +126,7 @@ jobs:
                   -output-directory="$sortie" "./$fichier" < /dev/null > /dev/null || exit 1
               done
             ); then
-              echo "::error file=$doc::échec de pdflatex"
+              echo "::error file=$annote::échec de pdflatex"
               tail -n 40 "$sortie/$nom.log" || true
               statut=1
               continue
@@ -132,13 +135,13 @@ jobs:
             # césure française (avertissement), polices (\IfFileExists muet,
             # vérifié sur la charte par la liste des fichiers chargés).
             if grep -a -A1 'Package charte Warning' "$sortie/$nom.log"; then
-              echo "::error file=$doc::repli de la charte (avertissement ci-dessus)"
+              echo "::error file=$annote::repli de la charte (avertissement ci-dessus)"
               statut=1
             fi
             if [ "$doc" = "$charte" ]; then
               for police in tgtermes.sty t1txtt.fd; do
                 if ! grep -aq "/$police\$" "$sortie/$nom.fls"; then
-                  echo "::error file=$doc::repli de police : $police n'a pas été chargé"
+                  echo "::error file=$annote::repli de police : $police n'a pas été chargé"
                   statut=1
                 fi
               done
