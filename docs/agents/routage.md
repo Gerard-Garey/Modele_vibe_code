@@ -26,7 +26,7 @@ Le paramètre `model` d'un appel `Agent` l'emporte sur le `model` de la fiche. L
 - Les fiches `-approfondi` sont **générées** par `bash .claude/outils/fiches_jumelles.sh` à partir de la fiche de base : seul le frontmatter diffère (nom, description, effort, `maxTurns` et, pour `coder`, le modèle). Ne jamais les modifier à la main ; la CI vérifie la concordance (`--verifier`). La liste des rôles dédoublés est la variable `ROLES` du script (**À ADAPTER** : un expert dupliqué y est ajouté) ; elle comprend aussi `coder`, dont la fiche `-approfondi` a ses propres paramètres (fonction `parametres` du script, § 10).
 - Fable en `xhigh` : dans la relecture de fond d'une revue de version quand le mainteneur y accepte Fable (l'effort est passé à l'appel, sans troisième fiche), sinon jamais sans son accord explicite ; Fable en `max` : jamais sans accord explicite. Fable en `medium` (fiche de base appelée avec `model: "fable"`) : sur indication explicite du mainteneur seulement.
 - Les modèles sont désignés par **alias** (`opus`, `fable`), qui suivent les nouvelles versions ; le journal (§ 7) note la version effectivement servie.
-- Une fiche modifiée se vérifie de préférence dans une **session neuve** : le constat 3 de `docs/agents/issue-tracker.md` (pas de rechargement en cours de session) est contredit avec Claude Code 2.1.302, où le rechargement a été constaté (ADR 0002).
+- Une fiche modifiée se vérifie de préférence dans une **session neuve** : le rechargement en cours de session existe, mais en différé, et rien ne signale quelle version est servie (`docs/agents/issue-tracker.md`, constat 3, qui dit aussi comment tester sans session neuve).
 
 ## 3. Matrice
 

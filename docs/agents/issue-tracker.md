@@ -40,13 +40,17 @@ curl -sS -H "Authorization: Bearer $GH_TOKEN" \
 
 C'est un repli, pas la voie normale : il contourne la granularité des profils ci-dessus, et tout agent disposant de `Bash` peut ainsi écrire sur GitHub quels que soient les outils de son frontmatter. Ne l'employer que si les deux autres voies manquent, et le signaler dans le compte rendu.
 
-## Constats établis (22 septembre 2026)
+## Constats établis (22 septembre 2026 ; constat 3 réécrit le 31 décembre 2026)
 
 Trois points vérifiés en session cloud, consignés pour qu'ils ne soient pas retestés à l'aveugle :
 
 1. **Le champ `tools:` d'un sous-agent accepte les noms MCP**, sous les trois formes : outil nommé (`mcp__github__issue_read`), serveur entier (`mcp__github`) et joker (`mcp__github__*`). Test : trois agents privés de `Bash`, portant chacun une forme, ont tous rendu les métadonnées exactes de l'issue #1, absentes du dépôt.
 2. **Seule la forme nommée restreint réellement.** `mcp__github` et `mcp__github__*` donnent la même liste de 56 outils, écriture comprise (`push_files`, `create_or_update_file`, `delete_file`, `merge_pull_request`). D'où le choix des noms explicites dans les frontmatters.
-3. **Les fiches de `.claude/agents/` ne sont pas rechargées en cours de session** : la définition utilisée est celle lue au démarrage. Une modification de frontmatter ne se teste donc que dans une session neuve, démarrée sur une branche qui la porte déjà. La documentation officielle annonce un rechargement à chaud : c'est faux dans cet environnement.
+3. **Les fiches de `.claude/agents/` sont rechargées en cours de session, mais en différé** (constat réécrit le 31 décembre 2026, #4) : le frontmatter, le corps et une fiche créée en cours de session ont été pris en compte sans redémarrage, mais après un délai variable (un peu plus d'une minute dans un essai ; dans un autre, toujours rien au bout de près de trois), dont le déclencheur n'est pas établi. Rien ne signale quelle version est servie. Une modification se teste donc de préférence dans une session neuve, démarrée sur une branche qui la porte déjà ; sinon, par une consigne marqueur ajoutée au corps (« commence ta réponse par TEST-CORPS ») et par le modèle servi (`bash .claude/outils/bilan_journal.sh`). Observations, toutes en session cloud (poste local non testé) :
+   - 22 septembre 2026 : aucun rechargement observé.
+   - 18 octobre 2026, Claude Code 2.1.302 : frontmatter modifié vers 08:22 UTC, nouveau modèle servi à 08:34 ; fiche créée en cours de session disponible.
+   - 31 décembre 2026, Claude Code 2.1.358 : fiche modifiée (modèle et corps) à 10:06:16 UTC, encore servie dans son ancienne version vers 10:07:15, dans la nouvelle vers 10:07:30, soit un peu plus d'une minute après ; fiche créée à 10:06:30, inconnue vers 10:07:15, utilisable vers 10:07:30. La même fiche, rétablie à 10:07:42 puis remodifiée à 10:09:32, était encore servie vers 10:10:40 dans sa version de 10:06:16, près de trois minutes après le remplacement de celle-ci.
+   - La documentation officielle (`https://code.claude.com/docs/en/sub-agents`, consultée le 31 décembre 2026) annonce une prise en compte en quelques secondes, sans redémarrage : ces délais la contredisent.
 
 
 
