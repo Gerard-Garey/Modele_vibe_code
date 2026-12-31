@@ -1,6 +1,7 @@
 name: CI
 
-# Contrôles requis par le ruleset de main (README, « Sécurité du dépôt »).
+# « Contrôles du dépôt » : requis par le ruleset de main (README, « Sécurité
+# du dépôt ») ; « Compilation LaTeX » : non requis.
 # À ADAPTER : ajouter les jobs de tests du projet, et leur nom aux contrôles
 # requis du ruleset.
 
@@ -48,6 +49,8 @@ jobs:
           exit $statut
       - name: Fiches -approfondi à jour
         run: bash .claude/outils/fiches_jumelles.sh --verifier
+      - name: Préambule des documents LaTeX conforme à la charte
+        run: bash .claude/outils/controle_preambule.sh
       - name: Fichier de revue de version retiré
         # Fichier temporaire de la branche de revue de version
         # (docs/agents/revue-de-version.md, étape 9) : admis sur une PR en
@@ -70,3 +73,79 @@ jobs:
             echo "::error::fichier sensible versionné (voir la liste ci-dessus)"; exit 1
           fi
           echo "Aucun fichier sensible versionné."
+
+  latex:
+    # Job NON requis, par décision du mainteneur : il ne figure pas dans les
+    # contrôles requis de .github/ruleset-main.json, son échec ne bloque pas
+    # la fusion.
+    name: Compilation LaTeX
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Installer TeX Live
+        # Jeu de paquets relevé sur les fichiers que charge la charte
+        # (pdflatex -recorder, puis dpkg -S) : framed (latex-extra), booktabs,
+        # etoolbox, setspace, xcolor (latex-recommended), TeX Gyre Termes
+        # (tex-gyre), txtt (fonts-recommended), césure française (lang-french).
+        # À ADAPTER : ajouter les paquets propres aux documents du projet.
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
+            tex-gyre texlive-lang-french
+      - name: Compiler la charte et les documents qui en partent
+        run: |
+          set -euo pipefail
+          charte=docs/latex/charte_graphique.tex
+          # Affectation seule : un échec du script arrête l'étape (set -e).
+          documents="$(bash .claude/outils/controle_preambule.sh --lister)"
+          statut=0
+          n=0
+          while IFS= read -r doc; do
+            [ -n "$doc" ] || continue
+            n=$((n + 1))
+            sortie="$RUNNER_TEMP/latex/$n"
+            fichier="$(basename -- "$doc")"
+            nom="${fichier%.*}"
+            # Chemin échappé pour les annotations GitHub
+            annote="${doc//%/%25}"; annote="${annote//:/%3A}"; annote="${annote//,/%2C}"
+            mkdir -p "$sortie"
+            # Trois passes depuis le dossier du document ; sorties hors de
+            # l'arbre versionné, sous-dossiers reproduits pour \include.
+            if ! (
+              cd -- "$(dirname -- "$doc")" || exit 1
+              find . -name .git -prune -o -type d -print0 |
+                while IFS= read -r -d '' d; do mkdir -p "$sortie/$d" || exit 1; done || exit 1
+              for passe in 1 2 3; do
+                echo "$doc : passe $passe"
+                pdflatex -interaction=nonstopmode -halt-on-error -recorder \
+                  -output-directory="$sortie" "./$fichier" < /dev/null > /dev/null || exit 1
+              done
+            ); then
+              echo "::error file=$annote::échec de pdflatex"
+              tail -n 40 "$sortie/$nom.log" || true
+              statut=1
+              continue
+            fi
+            # Les replis du préambule ne sont pas des erreurs pour pdfLaTeX :
+            # césure française (avertissement), polices (\IfFileExists muet,
+            # vérifié sur la charte par la liste des fichiers chargés).
+            if grep -a -A1 'Package charte Warning' "$sortie/$nom.log"; then
+              echo "::error file=$annote::repli de la charte (avertissement ci-dessus)"
+              statut=1
+            fi
+            if [ "$doc" = "$charte" ]; then
+              for police in tgtermes.sty t1txtt.fd; do
+                if ! grep -aq "/$police\$" "$sortie/$nom.fls"; then
+                  echo "::error file=$annote::repli de police : $police n'a pas été chargé"
+                  statut=1
+                fi
+              done
+            fi
+          done <<< "$charte"$'\n'"$documents"
+          if [ "$statut" -eq 0 ]; then echo "$n document(s) compilé(s) sans erreur ni repli."; fi
+          exit "$statut"

@@ -10,8 +10,8 @@
 #  (docs/agents/routage.md, § 7 et § 8) et a relever le modele servi, que la
 #  session principale compare au modele demande (non visible du hook, § 5.3).
 #
-#  Ne mesure ni l'effort (non expose dans le transcript) ni les tokens de
-#  sortie (valeurs partielles de streaming dans le transcript). Le transcript
+#  Ne releve ni l'effort (expose par Claude Code, non repris ici : ADR 0006)
+#  ni les tokens de sortie (valeurs partielles de streaming dans le transcript). Le transcript
 #  est ecrit de facon asynchrone : appels et contexte sont des minorants
 #  possibles.
 #  N'echoue jamais et n'ecrit rien sur la sortie standard : une session sans
