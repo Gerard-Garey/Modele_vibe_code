@@ -91,8 +91,8 @@ const LISTE_NON_SUIVIS = 'git status --porcelain -z --untracked-files=all | tr "
 // '--aprofondi'), ou tiret long ou demi-cadratin colle (saisie corrigee
 // automatiquement) ; et, apres '--approfondi' seulement, pour un reste qui
 // commence par ':', '=', le mot 'effort' ou un nom d'effort entier (low,
-// medium, high, xhigh, max, casse indifferente ; 'high-level' et 'maximum'
-// restent des consignes).
+// medium, high, xhigh, max, casse indifferente ; 'high-effort' aussi, mais
+// 'high-level' et 'maximum' restent des consignes).
 // Un mot compose comme 'non-approfondi' dans la consigne l'arrete aussi, comme
 // un tiret colle a un mot plus long ('-approfondie'), mais pas un tiret suivi
 // d'une espace puis d'un mot plus long ('- approfondir la cause').
@@ -131,7 +131,7 @@ function lireArgs(a) {
     /(^|\s)[-\u2014\u2013]approfondi/i.test(reste) ||
     /[-\u2014\u2013]\s*approfondi(?![a-z\u00e0-\u00ff])/i.test(reste) ||
     /^approfondi\b/i.test(reste) ||
-    (!!o && /^([:=]|effort(?![a-z0-9_\u00e0-\u00ff])|(low|medium|high|xhigh|max)(?![a-z0-9_\u00e0-\u00ff-]))/i.test(reste))
+    (!!o && /^([:=]|effort(?![a-z0-9_\u00e0-\u00ff])|(low|medium|high|xhigh|max)(?![a-z0-9_\u00e0-\u00ff]|-(?!effort|\s|$)))/i.test(reste))
   const inconnue = reste.match(/^(--|[\u2014\u2013])\S+/)
   let invalide = null
   if (malFormee) invalide = "option '--approfondi' mal formee ou mal placee (attendu, juste apres le numero : '--approfondi' ou '--approfondi=high')"
@@ -324,7 +324,7 @@ const SCHEMA_AUDIT = {
 function consigneImplementation(base, constats) {
   const lignes = [
     "Tu es lance par le workflow circuit-technique (circuit 3 de CLAUDE.md) pour l'issue #" + issue + " du depot courant.",
-    "Lis l'issue et ses commentaires (mcp__github__issue_read, methodes get et get_comments, ou gh issue view " + issue + " --comments, ou a defaut gh api repos/{owner}/{repo}/issues/" + issue + " puis la meme adresse suivie de /comments), puis ta fiche et CLAUDE.md, et applique leurs regles de travail.",
+    "Lis l'issue et ses commentaires (mcp__github__issue_read, methodes get et get_comments, ou gh issue view " + issue + " --comments, ou a defaut gh api repos/{owner}/{repo}/issues/" + issue + " puis gh api 'repos/{owner}/{repo}/issues/" + issue + "/comments?per_page=100'), puis ta fiche et CLAUDE.md, et applique leurs regles de travail.",
     "Tete de branche au lancement du workflow : " + base + ". Ne change pas de branche."
   ]
   if (consigne) lignes.push("Consigne complementaire du mainteneur : " + consigne)
