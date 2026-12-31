@@ -1,43 +1,40 @@
-# Handoff — claude/revue-de-version (22 décembre 2026, fin de branche)
+# Handoff — claude/inspiring-fermat-p1lpva (31 décembre 2026, fin de branche)
 
-> *Rédigé par la session principale (IA).* État mesuré : tête `07112d2`, égale à `origin/claude/revue-de-version` ; batteries non lancées, le modèle n'en définit pas (`CLAUDE.md`, « Commandes », à adapter) ; CI « Contrôles du dépôt » `success` sur `07112d2`. La PR #13 est sortie du brouillon.
+> *Rédigé par la session principale (IA).* État mesuré : tête `2c37833` ; batteries non lancées, le modèle n'en définit pas (`CLAUDE.md`, « Commandes », à adapter) ; CI « Contrôles du dépôt » `success` sur `2c37833`, « Compilation LaTeX » (non requise) `success` sur `c2fa6a0`, en cours sur `2c37833` à la rédaction.
 
 ## 1. Suite prévue
 
-La branche est terminée : il reste la fusion de la PR #13 par le mainteneur, puis l'envoi par lui, aux sessions des dépôts créés depuis le modèle, du prompt d'alignement que la session lui a remis. Première action d'une session qui reprend ici : traiter avec lui les points de la rubrique 3.
+La branche règle les cinq issues ouvertes (#4, #5, #6, #8, #9) : il reste la fusion de la PR #14 par le mainteneur. Première action ensuite : vérifier que les cinq issues sont fermées, puis traiter avec lui la rubrique 3.
 
 ## 2. En cours, et pourquoi
 
 Rien n'est engagé sans être terminé. Ce qui n'est écrit nulle part ailleurs :
 
-- **La revue de version n'a jamais été exécutée** (mesuré : ce dépôt n'a ni code ni version). De tout le mécanisme, seul l'appel d'`audit` en effort `xhigh` a été sondé (ADR 0005, « Contexte ») ; Fable en `xhigh` n'a pas été essayé. Sa première exécution dans un projet réel vaudra calibration des deux seuils, du rythme des séances et du coût.
-- **Prompt d'alignement des dépôts dérivés** (mesuré) : remis au mainteneur dans la conversation du 22 décembre 2026, il n'est pas versionné. Il s'appuie sur le commit de fusion de la PR #13 : il ne s'envoie qu'après cette fusion. Les commandes qu'il cite pour lire le dépôt modèle public ont été essayées sur la PR #12 (`git fetch` par URL vers une référence temporaire, repérage du commit de fusion, `git show`) ; le diff public d'une PR (`…/pull/13.diff`) n'était pas joignable depuis cette session cloud, son hôte étant refusé par le proxy.
-- **Deux contrôles de même nom sur un même commit** (supposé, non vérifié) : entre la sortie du brouillon et la création du second passage de CI, le contrôle vert du passage en brouillon reste affiché ; `audit` n'a pas pu établir lequel GitHub retient. D'où l'attente demandée à l'étape 5 de `docs/agents/handoff.md`.
-- **`/code-review` tourne sur le modèle de la session** (mesuré au journal : `general-purpose`, `claude-fable-5-2`), alors que tous les agents de la branche ont été servis par Opus.
-- **Accès GitHub en session cloud** (mesuré de nouveau) : `gh api` (REST) fonctionne ; les outils `mcp__github__*` sont absents, leur serveur ne s'étant pas connecté. L'issue B du handoff précédent reste d'actualité.
-- **Préférence du mainteneur pour les entretiens** (mesuré, 5 puis 22 décembre 2026) : les questions du skill `grilling` se posent avec l'outil de questions, par tours de quatre au plus, et non en texte.
+- **Limite connue de `controle_preambule.sh`** (mesuré par `audit`) : un `\begin{verbatim}` ou `\begin{lstlisting}` jamais refermé, placé avant le premier `\documentclass`, fait classer un vrai document comme fragment. Laissé tel quel : un document parti de la charte a `\documentclass` en ligne 1, et le fragment ignoré est affiché. Correction possible : conclure « document » si une citation n'est jamais refermée. Les noms `minted` et `\lstinline` ne sont pas reconnus comme citations (faux rouge).
+- **Scripts de test hors dépôt** (mesuré) : les scénarios de #6, #8 et #9 étaient dans le répertoire temporaire de la session et disparaissent avec elle ; le tableau des 66 formes de #6 est en commentaire de la PR.
+- **Projets déjà créés depuis le modèle** (supposé) : en reprenant cette PR, leurs documents LaTeX devront recopier les lignes-marques de la charte, sinon le contrôle requis les refuse.
+- **Accès GitHub en session cloud** (mesuré) : `gh api` fonctionne, les outils `mcp__github__*` sont absents.
 
 ## 3. En attente du mainteneur
 
-1. **Fusion de la PR #13**, par commit de fusion.
-2. **Une extension non tranchée** (ADR 0005, choix o) : un plan de correction décidé dès la première séance *après l'alerte* suspend l'audit de version comme après le seuil (point 19, qui ne parlait que du seuil).
-3. **Choix de mise en œuvre de la session** : l'ADR 0005 en liste quinze (a à o) qui ne lui ont pas été soumis ; ils se modifient sans rouvrir ses vingt-six décisions.
-4. **Issue proposée, non créée** (libellés `documentation` et `needs-triage`) : **D — « docs: revue de version, ne pas alerter après un plan refusé si la seconde séance n'ajoute rien »**. `docs/agents/revue-de-version.md`, « Seuil » : après un plan refusé en première séance (point 25), l'alerte repart à la seconde même si elle n'ajoute aucune correction, la phrase « s'il refuse, elle n'y revient que… » ne visant que le refus d'une alerte. Effet : une question de trop. Correction : « s'il refuse, ou s'il a déjà refusé le plan proposé au seuil, … », et le choix o de l'ADR à aligner. Dernier constat mineur d'`audit`, laissé sans correction par décision de la session.
-5. **Projets déjà créés depuis le modèle** : alignés par le prompt de la rubrique 1, dépôt par dépôt ; la section « Versions » que chaque session y écrira est à confirmer.
-6. **Points du handoff précédent** (`git show 52b9ad7:docs/handoff.md`, rubrique 3, points 2 à 7), que cette branche n'a pas traités : mesuré pour le point 6, les issues A et B ne figurant pas parmi les issues ouvertes ; supposé pour les autres.
+1. **Fusion de la PR #14**, par commit de fusion.
+2. **« CI verte » (`CLAUDE.md`, « Git et GitHub »)** : dire si la règle compte le job non requis « Compilation LaTeX ». La session l'a attendu par prudence.
+3. **Packages supplémentaires dans un document LaTeX** : la règle « préambule repris sans modification » (ADR 0003) les interdit, et le contrôle requis les refuse désormais (`\usepackage{listings}` : code 1, mesuré). Garder la règle, ou ajouter à la charte un quatrième passage adaptable `packages`.
+4. **Issues proposées, non créées** (`needs-triage`) :
+   - **« circuit-technique : options mal formées encore acceptées »** (`enhancement`) : `76 --approfondi xhigh`, `76 --approfondi --effort high` partent sur `coder-approfondi` en `medium`, `76 --effort=high` sur `coder` ; même comportement dans outil_usp, que #6 demandait de reproduire. Refuser toute option inconnue après le numéro, dans les deux dépôts.
+   - **« journal des agents : relever l'effort »** (`enhancement`) : Claude Code l'expose maintenant (ADR 0006).
+   - **« issue-tracker.md : `gh` est disponible en session cloud »** (`documentation`) : le tableau des voies d'accès le dit absent.
+5. **Annotation de l'écart (f) de l'ADR 0015 d'outil_usp**, après la fusion (#6) : dans l'autre dépôt, non faite.
+6. **Points du handoff précédent** (`git show 44553b5:docs/handoff.md`, rubrique 3, points 2 à 6), que cette branche n'a pas traités.
 
 ## 4. Renvois
 
-- PR #13 : objet, lignes d'escalade, contrôles ; bilan du journal des agents en commentaire.
-- Décision : `docs/adr/0005-revue-de-version.md` (vingt-six points) ; annotations du 2026-12-22 des ADR 0001, 0002 et 0004.
-- Règle : `CLAUDE.md`, « Sous-agents », paragraphe « Revue de version ». Étapes, rapports des relecteurs, seuil, alerte et trames : `docs/agents/revue-de-version.md`. Réglages : `docs/agents/routage.md` (§ 2, § 3, § 4.1, § 5.2, § 5.3, § 10).
-- Glossaire : `CONTEXT.md`, de « Version » à « Plan de correction ». Déclaration des versions : `docs/feuille-de-route.md`, § 6.
+- PR #14 : objet, contrôles ; en commentaire, formes testées et bilan du journal des agents.
+- Décisions du 31 décembre 2026 : `docs/adr/0006-fiches-jumelles-confirmees.md` (#5) ; job LaTeX non requis, annotation de l'ADR 0003 (#8, #9). Annotations des ADR 0001 et 0002.
+- Rechargement des fiches : `docs/agents/issue-tracker.md`, constat 3 (#4).
 - Commits de la branche : `git log --oneline main..HEAD`.
 
 ## 5. Skills, agents et workflows suggérés
 
-- `mattpocock-skills:grilling`, pour trancher la rubrique 3 en entretien.
-- `architect`, pour annoter l'ADR 0005 si le mainteneur tranche le point 2 ou change un choix de mise en œuvre.
-- Workflow `circuit-technique`, pour l'issue D une fois créée.
-- Dans un projet créé depuis le modèle : le prompt d'alignement, puis `docs/agents/revue-de-version.md` à la première version achevée.
-- `mattpocock-skills:writing-for-agents`, avant toute retouche de `CLAUDE.md` ou de la procédure.
+- `architect`, si le mainteneur ajoute un passage `packages` à la charte (ADR 0003 à annoter).
+- Workflow `circuit-technique`, pour les issues de la rubrique 3 une fois créées, `BATTERIES` étant à renseigner d'abord.
