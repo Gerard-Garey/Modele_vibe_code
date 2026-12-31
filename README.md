@@ -23,7 +23,7 @@ Travail en cours.
 | `docs/latex/charte_graphique.tex` | Charte graphique des documents LaTeX (pdfLaTeX) : préambule à reprendre tel quel hors passages « À ADAPTER », corps d'exemple montrant chaque élément une fois (ADR 0003) |
 | `docs/agents/` | Suivi des issues (GitHub, `gh` ou MCP), libellés de tri, documentation du domaine, handoff (étapes et trame), revue de version (étapes, rapports des relecteurs, trames ; ADR 0005) |
 | `docs/handoff.md` | Handoff de la dernière branche de travail du modèle (ADR 0004) ; à supprimer dans un projet créé depuis le modèle |
-| `.github/` | Modèles d'issue et de PR, CI minimale, Dependabot |
+| `.github/` | Modèles d'issue et de PR, CI (contrôles du dépôt ; compilation pdfLaTeX de la charte et des documents LaTeX, job non requis), Dependabot |
 
 ## Démarrer un projet à partir du modèle
 
@@ -34,7 +34,7 @@ Travail en cours.
    - `.claude/workflows/circuit-technique.js` : `BATTERIES` et `ZONES_PROTEGEES` ;
    - `docs/exigences.md`, `CONTEXT.md` ;
    - `docs/feuille-de-route.md`, section « Versions » : les versions du projet, ou « sans objet » s'il ne procède pas par versions ; `docs/agents/revue-de-version.md` : seuil de défauts et seuil d'alerte ;
-   - `.github/workflows/ci.yml` : jobs de tests, à ajouter aux contrôles requis du ruleset.
+   - `.github/workflows/ci.yml` : jobs de tests, à ajouter aux contrôles requis du ruleset ; paquets TeX du job « Compilation LaTeX », selon les documents du projet.
 3. Adapter les critères de routage du modèle et de l'effort (ci-dessous, « Routage du modèle et de l'effort »).
 4. Retirer les agents inutiles (par ex. `app-review` sans interface) et leurs mentions dans `CLAUDE.md`.
 5. Supprimer `docs/handoff.md` (`git rm docs/handoff.md`) : c'est le handoff du modèle, pas celui du projet, dont le premier handoff le recrée.
@@ -76,7 +76,7 @@ Réglages appliqués au modèle, à reproduire sur tout dépôt créé depuis lu
 - fusion par **commit de fusion seulement** (squash et rebase désactivés), wiki désactivé ;
 - **secret scanning** et **push protection** activés ; **alertes et correctifs de sécurité Dependabot** activés ;
 - Actions limitées à celles de GitHub (`github_owned_allowed`), jeton des workflows en lecture seule, actions épinglées par SHA ;
-- ruleset **« Protection main »** : suppression et force-push interdits, PR obligatoire (fusion par commit de fusion, fils de discussion résolus), contrôle requis « Contrôles du dépôt » à jour avec `main`, sans contournement.
+- ruleset **« Protection main »** : suppression et force-push interdits, PR obligatoire (fusion par commit de fusion, fils de discussion résolus), contrôle requis « Contrôles du dépôt » à jour avec `main`, sans contournement. Le job « Compilation LaTeX » n'est pas requis (décision du mainteneur du 31 décembre 2026) : son échec ne bloque pas la fusion ; pour le rendre requis, l'ajouter à `required_status_checks` dans `.github/ruleset-main.json`.
 
 ```bash
 R=OWNER/REPO
