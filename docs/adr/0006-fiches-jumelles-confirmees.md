@@ -41,3 +41,5 @@ Arrêtée par le mainteneur le 31 décembre 2026 (« Garder les deux fiches »),
 - Ce que l'ADR ne règle pas : l'ajout de l'effort au journal, désormais possible. À rouvrir si l'outil `Agent` accepte un plafond de tours à l'appel : l'option B perdrait alors son principal inconvénient.
 
 Issues : #5.
+
+**Annotation du 2026-12-31** (issue #16) : le point laissé ouvert est réglé, le journal relève l'effort et le bilan le distingue. Mesuré (Claude Code 2.1.358) : `app-review` appelé avec `effort: "low"`, puis sans ce paramètre (fiche `high`), donne `low`, puis `high`, dans l'entrée de `SubagentStop` (`effort.level`) comme dans le transcript, et deux lignes au bilan (entrées du hook rejouées avec le script modifié). L'objection du journal opposée à l'option B est donc levée. La décision ne change pas : le plafond de tours ne se fixe toujours que dans la fiche, et un effort oublié à l'appel ne serait vu qu'après coup.

@@ -4,16 +4,20 @@
 #
 #  Ajoute une ligne JSON par sous-agent termine a
 #  .claude/journal-agents.jsonl (non versionne) : date, agent, identifiant,
-#  modeles servis, nombre d'appels au modele, contexte au dernier appel
-#  (tokens d'entree, cache compris) et duree, lus dans le transcript du
-#  sous-agent. Sert a calibrer la politique de routage
-#  (docs/agents/routage.md, § 7 et § 8) et a relever le modele servi, que la
-#  session principale compare au modele demande (non visible du hook, § 5.3).
+#  modeles servis, effort, nombre d'appels au modele, contexte au dernier
+#  appel (tokens d'entree, cache compris) et duree, lus dans le transcript du
+#  sous-agent (sauf l'effort, voir plus bas). Sert a calibrer la politique de routage
+#  (docs/agents/routage.md, § 7 et § 8) et a relever le modele servi et
+#  l'effort, que la session principale compare a ce qui a ete demande (non
+#  visible du hook, § 5.3).
 #
-#  Ne releve ni l'effort (expose par Claude Code, non repris ici : ADR 0006)
-#  ni les tokens de sortie (valeurs partielles de streaming dans le transcript). Le transcript
-#  est ecrit de facon asynchrone : appels et contexte sont des minorants
-#  possibles.
+#  L'effort (chaine, ou null s'il n'est pas expose) est le champ effort.level
+#  de l'entree du hook, a defaut le dernier champ effort lu sur les lignes
+#  'assistant' du transcript.
+#
+#  Ne releve pas les tokens de sortie (valeurs partielles de streaming dans le
+#  transcript). Le transcript est ecrit de facon asynchrone : appels et
+#  contexte sont des minorants possibles.
 #  N'echoue jamais et n'ecrit rien sur la sortie standard : une session sans
 #  Python, ou un transcript illisible, se poursuit sans journal.
 ###############################################################################
@@ -46,6 +50,7 @@ if not agent and chemin:
         pass
 
 modeles, ids, contexte, debut, fin = [], set(), None, None, None
+effort_transcript = None
 if chemin and os.path.exists(chemin):
     for ligne in open(chemin, encoding="utf-8"):
         try:
@@ -65,6 +70,8 @@ if chemin and os.path.exists(chemin):
             modeles.append(m["model"])
         if m.get("id"):
             ids.add(m["id"])
+        if isinstance(d.get("effort"), str) and d["effort"]:
+            effort_transcript = d["effort"]
         u = m.get("usage") or {}
         if u:
             contexte = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
@@ -79,12 +86,18 @@ if debut and fin:
     except Exception:
         pass
 
+effort = e.get("effort")
+effort = effort.get("level") if isinstance(effort, dict) else None
+if not (isinstance(effort, str) and effort):
+    effort = effort_transcript
+
 ligne = {
     "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "session": e.get("session_id", ""),
     "agent": agent,
     "id": aid,
     "modeles": modeles,
+    "effort": effort,
     "appels": len(ids),
     "contexte_final": contexte,
     "duree_s": duree,

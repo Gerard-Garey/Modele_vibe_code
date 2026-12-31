@@ -124,7 +124,7 @@ Un **constat** (défaut du code) conduit à la reprise ou à l'arrêt ; une **qu
 
 ### Issue tracker
 
-Issues et specs dans les GitHub Issues du dépôt : outils `mcp__github__*` en session cloud, CLI `gh` sur le poste local. Voir `docs/agents/issue-tracker.md`.
+Issues et specs dans les GitHub Issues du dépôt : CLI `gh` sur le poste local ; en session cloud, outils `mcp__github__*` s'ils sont présents, sinon `gh api` par `Bash` (`gh issue` et `gh pr` y sont refusés). Voir `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
