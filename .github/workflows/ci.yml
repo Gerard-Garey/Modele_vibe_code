@@ -48,6 +48,8 @@ jobs:
           exit $statut
       - name: Fiches -approfondi à jour
         run: bash .claude/outils/fiches_jumelles.sh --verifier
+      - name: Préambule des documents LaTeX conforme à la charte
+        run: bash .claude/outils/controle_preambule.sh
       - name: Fichier de revue de version retiré
         # Fichier temporaire de la branche de revue de version
         # (docs/agents/revue-de-version.md, étape 9) : admis sur une PR en
