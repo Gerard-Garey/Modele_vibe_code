@@ -152,3 +152,5 @@ Les raisons sont celles affichées ou données pendant l'entretien ; « sans rai
   - **projets déjà créés depuis le modèle** : la règle ne les atteint pas ; leur alignement se fait à la main, hors de ce dépôt.
 
 Issues : aucune (branche `claude/revue-de-version`, ouverte sur instruction du mainteneur).
+
+**Annotation du 2026-12-31** (issue #16) : l'effort déclaré par Claude Code est désormais relevé par le journal (`docs/agents/routage.md`, § 7) ; les mentions contraires ci-dessus sont caduques.
