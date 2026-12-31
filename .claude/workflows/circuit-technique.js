@@ -324,7 +324,7 @@ const SCHEMA_AUDIT = {
 function consigneImplementation(base, constats) {
   const lignes = [
     "Tu es lance par le workflow circuit-technique (circuit 3 de CLAUDE.md) pour l'issue #" + issue + " du depot courant.",
-    "Lis l'issue et ses commentaires (mcp__github__issue_read, methodes get et get_comments, ou gh issue view " + issue + " --comments), puis ta fiche et CLAUDE.md, et applique leurs regles de travail.",
+    "Lis l'issue et ses commentaires (mcp__github__issue_read, methodes get et get_comments, ou gh issue view " + issue + " --comments, ou a defaut gh api repos/{owner}/{repo}/issues/" + issue + " puis la meme adresse suivie de /comments), puis ta fiche et CLAUDE.md, et applique leurs regles de travail.",
     "Tete de branche au lancement du workflow : " + base + ". Ne change pas de branche."
   ]
   if (consigne) lignes.push("Consigne complementaire du mainteneur : " + consigne)
