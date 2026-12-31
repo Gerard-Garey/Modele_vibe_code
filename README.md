@@ -15,12 +15,13 @@ Travail en cours.
 | `.claude/hooks/journal_agents.sh`, `.claude/outils/bilan_journal.sh` | Journal local des sous-agents terminés (hook `SubagentStop`) et son bilan |
 | `.claude/workflows/circuit-technique.js` | Circuit `coder` → batteries → `audit` léger, une reprise au plus, sans commit ni push |
 | `.claude/outils/controle_handoff.sh` | Contrôle du handoff à jour avant la sortie du brouillon : le dernier commit de la branche ne modifie que `docs/handoff.md` |
+| `.claude/outils/controle_preambule.sh` | Contrôle (aussi en CI, job requis « Contrôles du dépôt ») du préambule de tout `.tex` à `\documentclass` ou `\begin{document}`, comparé à celui de la charte ; le contenu placé entre les marques n'est pas contrôlé, et un document antérieur aux marques doit les reprendre |
 | `.claude/settings.json`, `.claude/hooks/` | Permissions, hooks (installation des plugins `mattpocock-skills` et `document-skills`, journal des sous-agents) |
 | `CONTEXT.md` | Glossaire du domaine et de l'organisation |
 | `docs/exigences.md` | Gabarit du cahier des charges |
 | `docs/feuille-de-route.md` | Gabarit de la feuille de route tenue par `architect` : branches, décisions du mainteneur, versions du projet |
 | `docs/adr/` | Décisions consignées (gabarit `0000-gabarit.md`) |
-| `docs/latex/charte_graphique.tex` | Charte graphique des documents LaTeX (pdfLaTeX) : préambule à reprendre tel quel hors passages « À ADAPTER », corps d'exemple montrant chaque élément une fois (ADR 0003) |
+| `docs/latex/charte_graphique.tex` | Charte graphique des documents LaTeX (pdfLaTeX) : préambule à reprendre tel quel, sauf le contenu placé entre les lignes-marques `% adaptable-debut: <nom>` et `% adaptable-fin: <nom>`, corps d'exemple montrant chaque élément une fois (ADR 0003) |
 | `docs/agents/` | Suivi des issues (GitHub, `gh` ou MCP), libellés de tri, documentation du domaine, handoff (étapes et trame), revue de version (étapes, rapports des relecteurs, trames ; ADR 0005) |
 | `docs/handoff.md` | Handoff de la dernière branche de travail du modèle (ADR 0004) ; à supprimer dans un projet créé depuis le modèle |
 | `.github/` | Modèles d'issue et de PR, CI (contrôles du dépôt ; compilation pdfLaTeX de la charte et des documents LaTeX, job non requis), Dependabot |

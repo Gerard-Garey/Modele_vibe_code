@@ -67,3 +67,9 @@ Les raisons ci-dessous sont celles que la session a exposées au moment du choix
   - **compatibilité ancienne** : annoncée par la charte, non mesurée sur MiKTeX 2.9 ni sur TeX Live 2012.
 
 Issues : #8, #9 (suites ; PR #7, branche `claude/charte-latex`, ouverte à la demande du mainteneur hors branche de travail).
+
+**Annotation du 2026-12-31** (issues #8 et #9) : les deux suites du point 7 sont réalisées.
+- **#8** : le job « Compilation LaTeX » de `.github/workflows/ci.yml` compile la charte et les documents LaTeX du projet en trois passes de pdfLaTeX. Il n'est pas requis, par décision du mainteneur du 31 décembre 2026 : son échec ne bloque pas la fusion. Il tourne sur la TeX Live d'Ubuntu 24.04 : la compatibilité ancienne reste non mesurée.
+- **#9** : `.claude/outils/controle_preambule.sh`, lancé en CI par le job requis « Contrôles du dépôt », compare le préambule de chaque document à celui de la charte. Les points 4 et 6 sont précisés : les « passages marqués « À ADAPTER » » du préambule sont ceux que la charte place désormais entre les lignes-marques `% adaptable-debut: <nom>` et `% adaptable-fin: <nom>` (métadonnées, titre PDF, intitulés des rubriques), à recopier. Limites : le contenu entre les marques n'est pas contrôlé ; tout `.tex` à `\documentclass` ou `\begin{document}` l'est, y compris un document qui ne viendrait pas de la charte ; un document antérieur aux marques doit les reprendre.
+
+Les numéros de ligne de la charte cités plus haut valent pour `6db61ca`.
