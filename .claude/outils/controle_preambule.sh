@@ -16,8 +16,8 @@
 #
 #  Documents controles : les .tex (casse indifferente) suivis par git, ou non
 #  suivis et non ignores, hors la charte, qui ont un \documentclass ou un
-#  \begin{document} non commente. Un .tex sans l'un ni l'autre est un
-#  fragment : ignore et liste.
+#  \begin{document} non commente ni cite (verbatim). Un .tex sans l'un ni
+#  l'autre est un fragment : ignore et liste.
 #
 #  Le depot controle est celui du repertoire courant. Le script n'ecrit que
 #  dans un repertoire temporaire, qu'il supprime.
@@ -128,10 +128,29 @@ END {
 }
 '
 
+# Vrai si le fichier a un \documentclass ou un \begin{document} non commente,
+# hors \verb et hors environnements verbatim et lstlisting (texte cite).
 est_document() {
   awk "$AWK_CODE"'
+    function sans_verb(l,   r, d, f) {
+      r = ""
+      while (match(l, /\\verb[*]?[^A-Za-z*]/)) {
+        d = substr(l, RSTART + RLENGTH - 1, 1)
+        r = r substr(l, 1, RSTART - 1)
+        l = substr(l, RSTART + RLENGTH)
+        f = index(l, d)
+        l = f ? substr(l, f + 1) : ""
+      }
+      return r l
+    }
     { sub(/\r$/, "") }
-    code($0) ~ /\\documentclass([^A-Za-z@]|$)|\\begin[ \t]*[{]document[}]/ { trouve = 1; exit }
+    cite { if ($0 ~ /\\end[{]([Vv]erbatim[*]?|lstlisting)[}]/) cite = 0; next }
+    {
+      l = code(sans_verb($0))
+      if (l ~ /\\documentclass([^A-Za-z@]|$)|\\begin[ \t]*[{]document[}]/) { trouve = 1; exit }
+      if (l ~ /\\begin[{]([Vv]erbatim[*]?|lstlisting)[}]/ &&
+          l !~ /\\end[{]([Vv]erbatim[*]?|lstlisting)[}]/) cite = 1
+    }
     END { exit !trouve }' < "$1"
 }
 
