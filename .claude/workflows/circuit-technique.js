@@ -75,30 +75,39 @@ const copieValide = function (v) { return /^(\/|[A-Za-z]:[\\/])/.test(String(v |
 // Fichiers non suivis, un chemin par ligne, sans guillemets ni echappement
 const LISTE_NON_SUIVIS = 'git status --porcelain -z --untracked-files=all | tr "\\0" "\\n" | sed -n "s/^?? //p"'
 
-// Argument : numero d'issue, option facultative '--approfondi' ou
-// '--approfondi=high', puis consigne facultative.
+// Lecture de l'argument : numero d'issue, option facultative '--approfondi'
+// ou '--approfondi=high', puis consigne facultative.
 // Formes acceptees : 76, '76', '#76 consigne', '76 --approfondi consigne',
 // '76 --approfondi=high', {issue: 76, consigne: '...', approfondi: true,
-// effort: 'high'}. L'option confie l'issue a coder-approfondi (Opus) :
-// decision du mainteneur, qui seul lance le workflow (ADR 0002) ; sans
-// '=high', l'effort est celui de la fiche (medium). Une option mal formee
-// (par ex. '--approfondis', '-approfondi', '--approfondi=High', option
-// placee apres la consigne ou en double, approfondi non booleen, effort sans
-// approfondi) arrete le workflow au lieu d'etre ignoree ; un mot compose
-// comme 'non-approfondi' dans la consigne l'arrete aussi. Une consigne qui
-// doit citer l'option ou un tel mot passe par la forme objet.
+// effort: 'high'} ou la chaine JSON de cet objet (args peut arriver non
+// analyse). L'option confie l'issue a coder-approfondi (Opus) : decision du
+// mainteneur, qui seul lance le workflow (ADR 0002) ; sans '=high', l'effort
+// est celui de la fiche (medium). Une option mal formee (par ex.
+// '--approfondis', '-approfondi', '--approfondi=High', '--approfondi high',
+// 'approfondi' sans tirets, option placee apres la consigne ou en double,
+// approfondi non booleen, effort sans approfondi) arrete le workflow au lieu
+// d'etre ignoree ; un mot compose comme 'non-approfondi' dans la consigne
+// l'arrete aussi, comme un tiret colle a un mot plus long ('-approfondie'),
+// mais pas un tiret suivi d'une espace puis d'un mot plus long ('- approfondir
+// la cause'). En forme objet, une cle inconnue, un champ issue qui n'est pas
+// un numero ou une consigne qui n'est pas une chaine arrete aussi le workflow.
+// Une consigne qui doit citer l'option ou un tel mot passe par la forme objet.
 function lireArgs(a) {
   let v = (typeof a === 'undefined') ? null : a
   if (typeof v === 'string') {
     try { v = JSON.parse(v) } catch (e) { /* chaine libre : lue plus bas */ }
   }
   if (v !== null && typeof v === 'object') {
-    const n = String(v.issue === undefined || v.issue === null ? '' : v.issue).match(/\d+/)
+    const n = String(v.issue === undefined || v.issue === null ? '' : v.issue).trim().match(/^#?(\d+)$/)
+    const inconnues = Object.keys(v).filter(function (k) { return ['issue', 'consigne', 'approfondi', 'effort'].indexOf(k) < 0 })
     let invalide = null
-    if (v.approfondi !== undefined && typeof v.approfondi !== 'boolean') invalide = "approfondi doit valoir true ou false"
+    if (Array.isArray(v) || inconnues.length) invalide = "cles admises : issue, consigne, approfondi, effort" + (inconnues.length ? " (recu : " + inconnues.join(', ') + ")" : '')
+    else if (v.issue !== undefined && v.issue !== null && (!n || (typeof v.issue !== 'number' && typeof v.issue !== 'string'))) invalide = "issue doit etre un numero ('76' ou '#76')"
+    else if (v.consigne !== undefined && v.consigne !== null && typeof v.consigne !== 'string') invalide = "consigne doit etre une chaine"
+    else if (v.approfondi !== undefined && typeof v.approfondi !== 'boolean') invalide = "approfondi doit valoir true ou false"
     else if (v.effort !== undefined && !(v.approfondi === true && v.effort === 'high')) invalide = "effort n'est admis qu'avec approfondi: true, et seulement 'high'"
     return {
-      issue: n ? n[0] : null,
+      issue: n ? n[1] : null,
       consigne: v.consigne ? String(v.consigne) : '',
       approfondi: v.approfondi === true,
       effortHaut: v.approfondi === true && v.effort === 'high',
@@ -110,7 +119,12 @@ function lireArgs(a) {
   let reste = m ? brut.slice(m[0].length).trim() : ''
   const o = reste.match(/^--approfondi(=high)?(?=\s|$)/)
   if (o) reste = reste.slice(o[0].length).trim()
-  const invalide = /(-|\u2014|\u2013)\s*approfondi/i.test(reste)
+  const malFormee = /--\s*approfondi/i.test(reste) ||
+    /(^|\s)[-\u2014\u2013]approfondi/i.test(reste) ||
+    /[-\u2014\u2013]\s*approfondi(?![a-z\u00e0-\u00ff])/i.test(reste) ||
+    /^approfondi\b/i.test(reste) ||
+    (!!o && /^(=|high\b)/i.test(reste))
+  const invalide = malFormee
     ? "option '--approfondi' mal formee ou mal placee (attendu, juste apres le numero : '--approfondi' ou '--approfondi=high')"
     : null
   return { issue: m ? m[1] : null, consigne: reste, approfondi: !!o, effortHaut: !!(o && o[1]), invalide: invalide }
@@ -426,11 +440,11 @@ async function derouler() {
   if (BATTERIES.length === 0) {
     return arreter("BATTERIES vide : renseigner les commandes de verification dans .claude/workflows/circuit-technique.js (A ADAPTER)")
   }
-  if (!issue) {
-    return arreter("argument sans numero d'issue (attendu : '76', '76 consigne', '76 --approfondi consigne' ou '76 --approfondi=high consigne')")
-  }
   if (entree.invalide) {
     return arreter('argument invalide : ' + entree.invalide)
+  }
+  if (!issue) {
+    return arreter("argument sans numero d'issue (attendu : '76', '76 consigne', '76 --approfondi consigne' ou '76 --approfondi=high consigne')")
   }
 
   phase('Préparation')
@@ -452,7 +466,7 @@ async function derouler() {
   phase('Implémentation')
   const impl1 = await agent(consigneImplementation(depot.tete, null),
     optsCoder(CODER + ' #' + issue))
-  if (!impl1) return arreter("coder n'a rien rendu")
+  if (!impl1) return arreter(CODER + " n'a rien rendu (agent saute ou interrompu)")
   const tour1 = { implementation: impl1, verification: null, audit: null }
   rapport.tours.push(tour1)
   noterImplementation(impl1)
@@ -475,7 +489,7 @@ async function derouler() {
   phase('Audit léger')
   const audit1 = await agent(consigneAudit(depot, verif1, null, 1),
     { label: 'audit leger tour 1', agentType: 'audit', schema: SCHEMA_AUDIT })
-  if (!audit1) return arreter("audit n'a rien rendu")
+  if (!audit1) return arreter("audit n'a rien rendu (agent saute ou interrompu)")
   tour1.audit = audit1
   rapport.questions_expert = rapport.questions_expert.concat(audit1.questions_expert)
   if (audit1.contradiction_avec_batteries) return arreter('contradiction entre audit et batteries (principe 3)')
@@ -509,7 +523,7 @@ async function derouler() {
   const aTransmettre = { constats: aCorriger, batteries_en_echec: rouges1 }
   const impl2 = await agent(consigneImplementation(depot.tete, aTransmettre),
     optsCoder('reprise ' + CODER + ' #' + issue))
-  if (!impl2) return arreter("coder n'a rien rendu a la reprise")
+  if (!impl2) return arreter(CODER + " n'a rien rendu a la reprise")
   const tour2 = { implementation: impl2, verification: null, audit: null }
   rapport.tours.push(tour2)
   noterImplementation(impl2)
